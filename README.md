@@ -2,16 +2,18 @@
 
 Personal portfolio of Chelsea Arlyn, Informatics student at Bunda Mulia University: a rainy night train journey through the mountains.
 
-**Live:** https://chelsea-arlyn.vercel.app
+**Live:** https://chelsearlyn.vercel.app
 
 ## Highlights
 
 - **Hero:** a night train crossing a viaduct in the rain, with layered mountains and a forest frame; click the sky for lightning
-- **About:** portrait behind a rainy window you can wipe, plus GPA and quick stats
-- **Experience:** tabs for education, organisations, competitions and work
-- **Skills & certifications:** a split-flap board for skills; every certificate links to its credential
+- **About:** portrait behind a rainy window you can wipe, stats and strengths
+- **Route:** separate lines for education, organisations, competitions and work, ridden by scrolling sideways
+- **Highlights:** achievements as boarding tickets
+- **Skills & certifications:** split-flap departure boards; each certificate links to its credential
 - **Projects:** real screenshots of each site, filterable
-- **Contact:** a station platform with an arriving train
+- **Contact:** a station platform with an arriving train, plus a link to the ATS CV (`cv/cv.html`, built to `public/cv-chelsea-arlyn.pdf` with `python cv/build.py`)
+- **Music:** "About You" by The 1975 through YouTube's official embed, starting at the "I miss you on a train" line
 
 ## Tech
 

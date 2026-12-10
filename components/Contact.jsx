@@ -7,9 +7,10 @@ import Rain from './Rain';
 import Train from './Train';
 
 const contacts = [
-  ['LinkedIn', profile.links.linkedin, 'linkedin.com/in/chelsea-arlyn'],
-  ['GitHub', profile.links.github, 'github.com/seaseaja'],
-  ['Instagram', profile.links.instagram, '@archrllx'],
+  ['LinkedIn', profile.links.linkedin, 'Let’s connect'],
+  ['GitHub', profile.links.github, 'Browse the code'],
+  ['Instagram', profile.links.instagram, 'Say hi'],
+  ['CV (ATS)', profile.links.cv, 'Download my'],
 ];
 
 export default function Contact() {
@@ -44,11 +45,12 @@ export default function Contact() {
     <Rain density={0.6} ground={0.97} />
     <div className="contact-inner">
       <div className="station-sign" aria-hidden="true"><small>Platform 1</small>Chelsea Arlyn</div>
-      <p className="eyebrow">06</p>
+      <p className="eyebrow">06 · Last stop</p>
       <h2 className="contact-title">
-        <span className="line"><span>Let’s <em>talk.</em></span></span>
+        <span className="line"><span>Your team could be</span></span>
+        <span className="line"><span>my <em>next station.</em></span></span>
       </h2>
-      <p className="lead">Based in {profile.location}.</p>
+      <p className="lead">{profile.lookingFor} Based in {profile.location}.</p>
       <ul className="contact-list">
         {contacts.map(([name, href, note]) => <li key={name}>
           <a className="contact-card" href={href} target="_blank" rel="noopener noreferrer"><small>{note}</small><strong>{name}</strong><span aria-hidden="true">↗</span></a>
@@ -57,7 +59,7 @@ export default function Contact() {
     </div>
     <footer className="footer">
       <span>© {new Date().getFullYear()} Chelsea Arlyn</span>
-      <span>Built with Next.js & GSAP</span>
+      <span>Built with Next.js & GSAP · every mountain, raindrop and train is drawn in code</span>
     </footer>
   </section>;
 }

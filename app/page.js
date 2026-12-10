@@ -4,9 +4,9 @@ import Cursor from '../components/Cursor';
 import Nav from '../components/Nav';
 import Hero from '../components/Hero';
 import About from '../components/About';
-import Experience from '../components/Experience';
+import Route from '../components/Route';
+import Tickets from '../components/Tickets';
 import Board from '../components/Board';
-import Certifications from '../components/Certifications';
 import Projects from '../components/Projects';
 import Contact from '../components/Contact';
 import MusicPlayer from '../components/MusicPlayer';
@@ -21,9 +21,9 @@ export default function Page() {
       <main>
         <Hero />
         <About />
-        <Experience />
+        <Route />
+        <Tickets />
         <Board />
-        <Certifications />
         <Projects />
         <Contact />
       </main>

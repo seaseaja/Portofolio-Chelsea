@@ -4,8 +4,8 @@ import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
 import { scrollToId } from '../lib/scroll';
 
 const items = [
-  ['top', 'Home'], ['about', 'About'], ['experience', 'Experience'], ['skills', 'Skills'],
-  ['certifications', 'Certificates'], ['projects', 'Projects'], ['contact', 'Contact'],
+  ['top', 'Home'], ['about', 'About'], ['route', 'Route'], ['highlights', 'Highlights'],
+  ['skills', 'Skills'], ['projects', 'Projects'], ['contact', 'Contact'],
 ];
 
 export default function Nav() {
@@ -55,7 +55,6 @@ export default function Nav() {
   return <header ref={root} className={`nav ${open ? 'is-open' : ''}`}>
     <button className="nav-brand" onClick={() => go('top')} aria-label="Back to top">
       <svg viewBox="0 0 32 20" aria-hidden="true"><path d="M1 19 L10 6 L15 12 L21 2 L31 19 Z" /></svg>
-      <span>chelsea</span>
     </button>
     <nav aria-label="Sections" className="nav-links">
       <span ref={pill} className="nav-pill" aria-hidden="true" />

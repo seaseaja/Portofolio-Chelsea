@@ -45,7 +45,7 @@ export default function Hero() {
     intro.from('.hero .layer, .viaduct, .lake', { yPercent: 8, opacity: 0, duration: 1.6, stagger: 0.05 })
       .from('.hero-kicker', { y: 20, opacity: 0, duration: 0.6 }, 0.7)
       .from('.hero-name .char', { yPercent: 120, opacity: 0, rotate: 10, duration: 1, stagger: 0.04 }, 0.8)
-      .from('.hero-roles li', { y: 14, opacity: 0, duration: 0.5, stagger: 0.08 }, 1.3)
+      .from('.hero-quote > *', { y: 14, opacity: 0, duration: 0.7, stagger: 0.15 }, 1.3)
       .from('.hero-actions > *, .hero-hint', { y: 16, opacity: 0, duration: 0.6, stagger: 0.08 }, 1.5);
     const play = () => intro.play();
     if (reduce || !document.documentElement.classList.contains('is-loading')) intro.progress(1);
@@ -97,10 +97,14 @@ export default function Hero() {
         <span className="word" aria-hidden="true">{chars(first)}</span>
         <span className="word italic" aria-hidden="true">{chars(last)}</span>
       </h1>
-      <ul className="hero-roles">{profile.roles.map((r) => <li key={r}>{r}</li>)}</ul>
+      <blockquote className="hero-quote">
+        <p>{profile.quote}</p>
+        <footer>— {profile.quoteEnd}</footer>
+      </blockquote>
       <div className="hero-actions">
-        <button className="btn btn-glow" onClick={() => scrollToId('projects')}>View projects <span aria-hidden="true">→</span></button>
-        <button className="btn btn-ghost" onClick={() => scrollToId('about')}>About me</button>
+        <button className="btn btn-glow" onClick={() => scrollToId('projects')}>Board my projects <span aria-hidden="true">→</span></button>
+        <button className="btn btn-ghost" onClick={() => scrollToId('about')}>Who’s on board?</button>
+        <a className="btn btn-ghost" href={profile.links.cv} target="_blank" rel="noopener noreferrer">My CV <span aria-hidden="true">↗</span></a>
       </div>
     </div>
 
@@ -123,6 +127,6 @@ export default function Hero() {
 
 
     <Rain density={1.1} ground={0.9} lightning />
-    <p className="hero-hint" aria-hidden="true"><span>click the sky for thunder · click the train</span><i /></p>
+    <p className="hero-hint" aria-hidden="true"><span>click the sky for thunder · click the train to speed it up</span><i /></p>
   </section>;
 }
