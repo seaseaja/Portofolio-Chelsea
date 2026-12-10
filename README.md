@@ -1,20 +1,27 @@
 # Chelsea Arlyn — Portfolio
 
-Personal portfolio of Chelsea Arlyn, Informatics student at Universitas Bunda Mulia.
+Personal portfolio of Chelsea Arlyn, Informatics student at Universitas Bunda Mulia, themed as a night climb to a mountain summit.
 
 **Live:** https://portofolio-chelsea-phi.vercel.app
 
 ## Highlights
 
-- Single-page site built with the Next.js App Router
-- Scroll-driven and intro animations with GSAP + ScrollTrigger (`@gsap/react`)
-- Magnetic buttons, cursor-following decorations (disabled on touch devices)
-- Sections: hero, about, experience & recognition, projects, skills, contact
-- Respects `prefers-reduced-motion`, keyboard focus styles, Open Graph metadata
+- **Hero:** layered SVG mountains with pointer and scroll parallax, twinkling stars, shooting stars (click the sky), fireflies that gather around the cursor, and a name that sinks behind the ridges as you scroll
+- **Journey:** a trail that draws itself while you scroll, with a hiker marker and checkpoints
+- **Projects:** 3D tilt cards with generated mountain scenes, filterable with GSAP Flip
+- **Skills:** constellations that light up on hover or keyboard focus
+- **Contact:** night turns into dawn as you reach the summit
+- Firefly cursor, smooth scrolling (Lenis), a climbing intro loader
+- Music: "About You" by The 1975 through Spotify's official embed. No audio file is hosted, and the embed loads only when the visitor opens the player
+- Respects `prefers-reduced-motion`, works with the keyboard, mobile menu, Open Graph metadata
 
 ## Tech
 
-Next.js 15 · React 19 · GSAP 3 · plain CSS
+Next.js 15 · React 19 · GSAP 3 (ScrollTrigger, Flip) · Lenis · plain CSS · procedurally generated SVG
+
+## Editing content
+
+All text lives in [`lib/content.js`](lib/content.js): profile, journey checkpoints, projects (with filters) and skill constellations.
 
 ## Run locally
 
@@ -23,17 +30,17 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. The music player tries to autoplay and falls back to its play button when the browser blocks audio.
+Open http://localhost:3000.
 
 ## Structure
 
 ```
-app/          layout, page and global styles
-components/   one component per section (Hero, About, Highlights, Projects, …)
-lib/          GSAP registration and scroll helper
-public/       portrait, certificate image, audio
+app/          layout, page, global styles, icon
+components/   one component per section plus NightSky, Fireflies, Topo, Cursor, Loader, MusicPlayer
+lib/          content, GSAP setup, smooth-scroll helper, terrain generators
+public/       portrait and certificate image
 ```
 
 ## Deploy
 
-Push to GitHub and import the repo in Vercel — no environment variables are needed.
+Push to GitHub and import the repo in Vercel. No environment variables are needed.

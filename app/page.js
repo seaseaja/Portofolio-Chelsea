@@ -1,21 +1,31 @@
+import SmoothScroll from '../components/SmoothScroll';
+import Loader from '../components/Loader';
+import Cursor from '../components/Cursor';
 import Nav from '../components/Nav';
 import Hero from '../components/Hero';
 import About from '../components/About';
-import Highlights from '../components/Highlights';
+import Trail from '../components/Trail';
 import Projects from '../components/Projects';
-import Languages from '../components/Languages';
-import Footer from '../components/Footer';
+import Skills from '../components/Skills';
+import Summit from '../components/Summit';
+import MusicPlayer from '../components/MusicPlayer';
 
 export default function Page() {
   return (
-    <main>
+    <>
+      <SmoothScroll />
+      <Loader />
+      <Cursor />
       <Nav />
-      <Hero />
-      <About />
-      <Highlights />
-      <Projects />
-      <Languages />
-      <Footer />
-    </main>
+      <main>
+        <Hero />
+        <About />
+        <Trail />
+        <Projects />
+        <Skills />
+        <Summit />
+      </main>
+      <MusicPlayer />
+    </>
   );
 }

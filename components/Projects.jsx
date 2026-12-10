@@ -1,42 +1,104 @@
 'use client';
-import { useRef } from 'react';
-import { gsap, useGSAP } from '../lib/gsap';
-import DecorativeBurst from './DecorativeBurst';
+import { useRef, useState } from 'react';
+import { gsap, Flip, useGSAP, prefersReducedMotion } from '../lib/gsap';
+import { projects, projectFilters } from '../lib/content';
+import { ridgePath } from '../lib/terrain';
 
-const projects = [
-  { name: 'Lumora', kind: 'Full-stack web app · Live', role: 'Tarot, Destiny Matrix & chat analysis with payments', tags: ['FastAPI', 'PostgreSQL', 'Midtrans'], url: 'https://github.com/seaseaja/lumora', demo: 'https://lumora-mu-ruddy.vercel.app' },
-  { name: 'Dengar Rakyat', kind: 'Citizen complaint platform', role: 'Role-based dashboards, security-audited', tags: ['Next.js', 'TypeScript', 'MySQL'], url: 'https://github.com/seaseaja/dengar-rakyat' },
-  { name: 'INVEST AI INCUBATION', kind: 'AI investment platform', role: 'Project Manager · UI/UX Designer', tags: ['Data analytics', 'UI/UX'], url: 'https://www.linkedin.com/posts/chelsea-arlyn-575151303_invest-ai-dashboard-incubation-activity-7479903020013486080-wbsF' },
-  { name: 'KarirPath', kind: 'Career & mentorship platform', tags: ['TypeScript', 'Next.js', 'Prisma'], url: 'https://github.com/seaseaja/Karrir-Path' },
-  { name: 'Langflow · IBM SkillsBuild', kind: 'Final project', tags: ['Langflow', 'IBM SkillsBuild'], url: 'https://www.linkedin.com/feed/update/urn:li:activity:7511334340128219137/' },
-  { name: 'IkanKu App', kind: 'Mobile app · Research', tags: ['Kotlin', 'Jetpack Compose'], url: 'https://github.com/seaseaja/Ikanku' },
-  { name: 'Commuter Link Nusantara', kind: 'Lost & found for commuters', tags: ['PHP', 'MySQL'], url: 'https://github.com/seaseaja/Project-Website-Commuter-Link-Nusantara' },
-  { name: 'Hotel Website', kind: 'Hotel booking system', tags: ['PHP', 'MySQL'], url: 'https://github.com/seaseaja/Project-Website-Perhotelan' },
-  { name: 'Online Store', kind: 'E-commerce', tags: ['PHP', 'MySQL'], url: 'https://github.com/seaseaja/Project-Website-Toko-Online' },
-  { name: 'Inventory', kind: 'Inventory management', tags: ['FastAPI', 'Python'], url: 'https://github.com/seaseaja/inventori' },
-  { name: 'Expense Visualizer', kind: 'Coding Camp project', tags: ['JavaScript', 'Chart.js'], url: 'https://github.com/seaseaja/CodingCamp-13April26-ChelseaArlyn' },
-  { name: 'Klinik Anak App', kind: 'Mobile app', tags: ['Kotlin', 'Jetpack Compose'] },
-];
+function Scene({ project }) {
+  const h = project.hue;
+  const seed = project.name;
+  return <svg className="pc-scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id={`sky-${seed.replace(/\W/g, '')}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={`hsl(${h} 45% 14%)`} /><stop offset="1" stopColor={`hsl(${h} 55% 34%)`} />
+      </linearGradient>
+    </defs>
+    <rect width="400" height="220" fill={`url(#sky-${seed.replace(/\W/g, '')})`} />
+    <circle className="pc-sun" cx="300" cy="70" r="26" fill={`hsl(${(h + 40) % 360} 90% 82%)`} />
+    <path className="pc-r1" d={ridgePath({ seed: `${seed}a`, width: 400, height: 220, base: 170, amp: 110, peaks: 3, detail: 30 })} fill={`hsl(${h} 35% 30%)`} />
+    <path className="pc-r2" d={ridgePath({ seed: `${seed}b`, width: 400, height: 220, base: 200, amp: 80, peaks: 4, detail: 30 })} fill={`hsl(${h} 40% 18%)`} />
+    <path className="pc-r3" d={ridgePath({ seed: `${seed}c`, width: 400, height: 220, base: 225, amp: 50, peaks: 5, detail: 30 })} fill={`hsl(${h} 45% 9%)`} />
+  </svg>;
+}
 
 export default function Projects() {
   const root = useRef(null);
+  const [filter, setFilter] = useState('All');
+  const flipState = useRef(null);
+
+  const choose = (f) => {
+    if (f === filter) return;
+    flipState.current = Flip.getState('.pcard');
+    setFilter(f);
+  };
+
   useGSAP(() => {
-    gsap.from('.projects .label, .projects-title', { y: 26, opacity: 0, stagger: .1, duration: .65, ease: 'power3.out', scrollTrigger: { trigger: root.current, start: 'top 80%' } });
-    gsap.from('.pcard', { y: 40, rotateX: 6, opacity: 0, stagger: .085, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: '.project-grid', start: 'top 84%' } });
+    if (!flipState.current) return;
+    if (prefersReducedMotion()) { flipState.current = null; return; }
+    Flip.from(flipState.current, {
+      duration: 0.7, ease: 'power3.inOut', absolute: true, stagger: 0.03,
+      onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.85, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: 'back.out(1.4)' }),
+      onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.85, duration: 0.4 }),
+    });
+    flipState.current = null;
+  }, { scope: root, dependencies: [filter] });
+
+  useGSAP(() => {
+    if (prefersReducedMotion()) return undefined;
+    gsap.from('.projects-head > *', { y: 30, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.projects-head', start: 'top 80%' } });
+    gsap.from('.pcard', { y: 80, opacity: 0, rotateX: -12, stagger: 0.07, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.project-grid', start: 'top 82%' } });
+
+    if (!window.matchMedia('(pointer: fine)').matches) return undefined;
+    const cards = gsap.utils.toArray('.pcard');
+    const handlers = cards.map((card) => {
+      const rx = gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3' });
+      const ry = gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3' });
+      const layers = [...card.querySelectorAll('.pc-r1, .pc-r2, .pc-r3, .pc-sun')];
+      const move = (e) => {
+        const b = card.getBoundingClientRect();
+        const px = (e.clientX - b.left) / b.width - 0.5;
+        const py = (e.clientY - b.top) / b.height - 0.5;
+        rx(-py * 10); ry(px * 12);
+        card.style.setProperty('--gx', `${(px + 0.5) * 100}%`);
+        card.style.setProperty('--gy', `${(py + 0.5) * 100}%`);
+        layers.forEach((l, i) => gsap.to(l, { x: px * (i === 3 ? -14 : 6 + i * 8), duration: 0.6, overwrite: 'auto' }));
+      };
+      const leave = () => { rx(0); ry(0); gsap.to(layers, { x: 0, duration: 0.8 }); };
+      card.addEventListener('pointermove', move);
+      card.addEventListener('pointerleave', leave);
+      return () => { card.removeEventListener('pointermove', move); card.removeEventListener('pointerleave', leave); };
+    });
+    return () => handlers.forEach((off) => off());
   }, { scope: root });
-  return <section ref={root} id="projects" className="projects">
-    <DecorativeBurst className="project-burst project-burst-one" />
-    <DecorativeBurst className="project-burst project-burst-two" />
-    <p className="label">Selected work</p>
-    <h2 className="projects-title">Projects <span>& experiments.</span></h2>
-    <div className="project-grid">{projects.map((project, i) => <article key={project.name} className="pcard" data-hover>
-      <span className="no">{String(i + 1).padStart(2, '0')}</span>
-      <div><h3>{project.name}</h3><p>{project.kind}{project.role && <> · {project.role}</>}</p></div>
-      <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-      {(project.url || project.demo) && <div className="links">
-        {project.demo && <a className="go" href={project.demo} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
-        {project.url && <a className="go" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name}`}>{project.url.includes('github.com') ? 'Source code ↗' : 'View project ↗'}</a>}
-      </div>}
-    </article>)}</div>
+
+  const shown = projects.filter((p) => filter === 'All' || p.category.includes(filter));
+
+  return <section ref={root} id="projects" className="projects section">
+    <header className="projects-head">
+      <p className="eyebrow">03 — Selected work</p>
+      <h2 className="title">Peaks I’ve <em>climbed.</em></h2>
+      <div className="filters" role="group" aria-label="Filter projects">
+        {projectFilters.map((f) => <button key={f} className={f === filter ? 'is-on' : ''} aria-pressed={f === filter} onClick={() => choose(f)}>
+          {f}<sup>{f === 'All' ? projects.length : projects.filter((p) => p.category.includes(f)).length}</sup>
+        </button>)}
+      </div>
+    </header>
+    <div className="project-grid">
+      {shown.map((p) => <article key={p.name} data-flip-id={p.name} className={`pcard ${p.featured ? 'featured' : ''}`} style={{ '--hue': p.hue }}>
+        <div className="pc-media"><Scene project={p} />{p.featured && <span className="pc-flag">Featured</span>}</div>
+        <div className="pc-body">
+          <h3>{p.name}</h3>
+          <p>{p.blurb}</p>
+          <ul className="pc-tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+          <div className="pc-links">
+            {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="primary">Live demo ↗</a>}
+            {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer">Source code ↗</a>}
+            {p.link && <a href={p.link} target="_blank" rel="noopener noreferrer">See the story ↗</a>}
+            {!p.demo && !p.repo && !p.link && <span className="pc-private">Private project</span>}
+          </div>
+        </div>
+        <span className="pc-glare" aria-hidden="true" />
+      </article>)}
+    </div>
   </section>;
 }

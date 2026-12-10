@@ -1,46 +1,48 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { song } from '../lib/content';
 
+// Plays the song through Spotify's official embed (no audio file is hosted here).
+// The embed script loads only after the visitor opens the player.
 export default function MusicPlayer() {
-  const audio = useRef(null);
+  const host = useRef(null);
+  const controller = useRef(null);
+  const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const attemptAutoplay = async () => {
-      try {
-        await audio.current?.play();
-        setPlaying(true);
-      } catch {
-        // Browsers that block autoplay leave the visible play button ready.
-      }
+    if (!open || controller.current) return;
+    const create = (IFrameAPI) => {
+      const mount = document.createElement('div');
+      host.current.appendChild(mount);
+      IFrameAPI.createController(mount, { uri: song.spotifyUri, width: '100%', height: 152 }, (ctrl) => {
+        controller.current = ctrl;
+        ctrl.addListener('ready', () => setReady(true));
+        ctrl.addListener('playback_update', (e) => setPlaying(!e.data.isPaused));
+      });
     };
-    attemptAutoplay();
-  }, []);
+    if (window.SpotifyIframeApi) { create(window.SpotifyIframeApi); return; }
+    window.onSpotifyIframeApiReady = (api) => { window.SpotifyIframeApi = api; create(api); };
+    const script = document.createElement('script');
+    script.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    script.async = true;
+    document.body.appendChild(script);
+  }, [open]);
 
-  const toggle = async () => {
-    if (!audio.current) return;
-    if (playing) {
-      audio.current.pause();
-      setPlaying(false);
-      return;
-    }
-    try {
-      await audio.current.play();
-      setPlaying(true);
-      setFailed(false);
-    } catch {
-      setPlaying(false);
-      setFailed(true);
-    }
+  const toggle = () => {
+    if (!open) { setOpen(true); return; }
+    controller.current?.togglePlay();
   };
 
-  return <div className={`music-player ${playing ? 'is-playing' : ''}`}>
-    <audio ref={audio} src="/what-you-want.mp3" preload="metadata" loop onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} />
-    <button className="music-toggle" type="button" onClick={toggle} aria-pressed={playing} aria-label={playing ? 'Pause music' : 'Play music'}>
-      <span className="music-icon" aria-hidden="true">{playing ? 'Ⅱ' : '♪'}</span>
-      <span className="music-copy"><b>{playing ? 'Now playing' : 'Play a song'}</b><small>What You Want · CORTIS</small></span>
+  return <aside className={`music ${open ? 'is-open' : ''} ${playing ? 'is-playing' : ''}`} aria-label="Music">
+    <div className="music-panel" hidden={!open}>
+      <div className="music-embed"><div ref={host} />{!ready && <p className="music-loading">Tuning in…</p>}</div>
+      <button className="music-close" onClick={() => setOpen(false)} aria-label="Hide player">✕</button>
+    </div>
+    <button className="music-button" onClick={toggle} aria-expanded={open} data-hot>
+      <span className="eq" aria-hidden="true"><i /><i /><i /><i /></span>
+      <span className="music-text"><small>{playing ? 'Now playing' : open ? 'Press play' : 'Play my song'}</small><b>{song.title} · {song.artist}</b></span>
     </button>
-    {failed && <span className="music-error" role="status">Couldn’t play the track.</span>}
-  </div>;
+  </aside>;
 }

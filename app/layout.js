@@ -1,13 +1,18 @@
 import './globals.css';
+import { Fraunces, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+
+const display = Fraunces({ subsets: ['latin'], variable: '--font-display', axes: ['SOFT', 'opsz'], style: ['normal', 'italic'] });
+const body = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-body' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', weight: ['400', '500'] });
 
 const description = 'Chelsea Arlyn — Informatics student at Universitas Bunda Mulia building responsive, user-friendly web apps with Next.js, React, FastAPI and PHP.';
 
 export const metadata = {
   metadataBase: new URL('https://portofolio-chelsea-phi.vercel.app'),
-  title: 'Chelsea Arlyn — Front-end Developer',
+  title: 'Chelsea Arlyn — Web Developer & UI/UX',
   description,
   openGraph: {
-    title: 'Chelsea Arlyn — Front-end Developer',
+    title: 'Chelsea Arlyn — Web Developer & UI/UX',
     description,
     url: '/',
     images: [{ url: '/chelsea-arlyn.png', alt: 'Chelsea Arlyn' }],
@@ -16,6 +21,8 @@ export const metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
+export const viewport = { themeColor: '#070b14' };
+
 export default function RootLayout({ children }) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}><body>{children}</body></html>;
 }
