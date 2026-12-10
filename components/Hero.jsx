@@ -26,7 +26,7 @@ export default function Hero() {
       const run = () => {
         const span = window.innerWidth;
         const trainW = root.current.querySelector('.train-run').offsetWidth;
-        return gsap.fromTo('.train-run', { x: span + 40 }, { x: -trainW - 60, duration: 9 + trainW / 260, ease: 'none', repeat: -1, repeatDelay: 2.2 });
+        return gsap.fromTo('.train-run', { x: -trainW - 60 }, { x: span + 40, duration: 9 + trainW / 260, ease: 'none', repeat: -1, repeatDelay: 2.2 });
       };
       let tween = run();
       const onResize = () => { tween.kill(); tween = run(); };

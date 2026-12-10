@@ -21,7 +21,9 @@ export default function Contact() {
     gsap.from('.contact-card', { y: 40, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.contact-list', start: 'top 92%' } });
     gsap.from('.station-sign', { rotationX: -90, transformOrigin: '50% 0%', duration: 1.2, ease: 'elastic.out(1, .5)', scrollTrigger: { trigger: root.current, start: 'top 70%' } });
     gsap.to('.station-sign', { rotation: 1.5, transformOrigin: '50% 0%', yoyo: true, repeat: -1, duration: 2.4, ease: 'sine.inOut' });
-    gsap.fromTo('.arrival', { x: '110vw' }, { x: '0vw', ease: 'power2.out', scrollTrigger: { trigger: root.current, start: 'top 80%', end: 'center center', scrub: 1 } });
+    // the train keeps running through the station, cab first (left to right)
+    const arrival = root.current.querySelector('.arrival');
+    gsap.fromTo(arrival, { x: () => -arrival.offsetWidth - 80 }, { x: () => window.innerWidth + 80, duration: () => 10 + arrival.offsetWidth / 220, ease: 'none', repeat: -1, repeatDelay: 1.6, invalidateOnRefresh: true });
     if (!window.matchMedia('(pointer: fine)').matches) return undefined;
     const offs = gsap.utils.toArray('.contact-card').map((card) => {
       const x = gsap.quickTo(card, 'x', { duration: 0.5 }); const y = gsap.quickTo(card, 'y', { duration: 0.5 });
