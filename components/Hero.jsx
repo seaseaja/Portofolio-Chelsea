@@ -36,10 +36,6 @@ export default function Hero() {
       window.addEventListener('resize', onResize);
       root.current.addEventListener('train:boost', () => gsap.to(tween, { timeScale: 3, duration: 0.4, yoyo: true, repeat: 1 }));
 
-      // window lights flicker
-      gsap.to('.hero .t-window', { opacity: () => 0.75 + Math.random() * 0.25, duration: 0.6, repeat: -1, yoyo: true, stagger: { each: 0.05, from: 'random' }, ease: 'steps(2)' });
-      gsap.to('.tree-left', { rotation: 1.2, transformOrigin: '0% 100%', duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-      gsap.to('.tree-right', { rotation: -1.2, transformOrigin: '100% 100%', duration: 3.9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
       gsap.to('.cloud', { xPercent: (i) => (i % 2 ? 18 : -18), duration: (i) => 26 + i * 6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     }
 

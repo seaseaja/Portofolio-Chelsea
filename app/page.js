@@ -10,6 +10,7 @@ import Board from '../components/Board';
 import Projects from '../components/Projects';
 import Contact from '../components/Contact';
 import MusicPlayer from '../components/MusicPlayer';
+import MotionGate from '../components/MotionGate';
 
 export default function Page() {
   return (
@@ -28,6 +29,7 @@ export default function Page() {
         <Contact />
       </main>
       <MusicPlayer />
+      <MotionGate />
     </>
   );
 }

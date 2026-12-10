@@ -13,7 +13,7 @@ export default function Meadow({ density = 1, birds = false, className = '' }) {
     const el = canvas.current;
     const host = el.parentElement;
     const ctx = el.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     let w = 0; let h = 0; let raf = 0; let visible = true;
     let wind = 0.4; let windTarget = 0.4;
     const pointer = { x: -999, y: -999, inside: false };

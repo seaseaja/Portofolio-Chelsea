@@ -10,7 +10,7 @@ export default function WindowRain() {
     const el = canvas.current;
     const host = el.parentElement;
     const ctx = el.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     const reduce = false; // ambient weather keeps running, as requested
     let w = 0; let h = 0; let raf = 0; let visible = false;
     const drops = [];
@@ -21,7 +21,7 @@ export default function WindowRain() {
       w = host.clientWidth; h = host.clientHeight;
       el.width = w * dpr; el.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drops.length = 0;
-      for (let i = 0; i < (w * h) / 900; i += 1) add(i % 9 === 0);
+      for (let i = 0; i < (w * h) / 1800; i += 1) add(i % 9 === 0);
       if (reduce) draw();
     };
     const drawDrop = (x, y, r) => {
@@ -58,7 +58,7 @@ export default function WindowRain() {
           if (o !== d && o.r < d.r && Math.abs(o.x - d.x) < d.r && Math.abs(o.y - d.y) < d.r) { d.r = Math.min(d.r + o.r * 0.15, 9); drops.splice(j, 1); if (j < i) i -= 1; }
         }
       }
-      if (drops.length > (w * h) / 500) drops.splice(0, 30);
+      if (drops.length > (w * h) / 1000) drops.splice(0, 30);
       draw();
     };
     const move = (e) => { const b = host.getBoundingClientRect(); wipe.x = e.clientX - b.left; wipe.y = e.clientY - b.top; };
