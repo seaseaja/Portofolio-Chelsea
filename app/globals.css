@@ -429,7 +429,10 @@ a.board-row:hover .go { color: var(--amber); }
   .barcode { width: 60px; }
   .music-text { display: none; }
   .music-button { padding: 8px; }
-  .footer { justify-content: flex-start; padding-left: 80px; flex-direction: column; background: linear-gradient(transparent, rgba(6, 10, 18, .92) 40%); }
+  .footer { justify-content: flex-start; align-items: center; min-height: 82px; padding: 0 20px env(safe-area-inset-bottom) 84px; }
+  .contact-inner { padding-bottom: 140px; }
+  .platform { bottom: calc(82px + env(safe-area-inset-bottom)); }
+  .platform-edge { height: calc(82px + env(safe-area-inset-bottom)); }
   .contact-list li { width: 100%; max-width: 340px; }
   .contact-card { width: 100%; }
 }
@@ -619,7 +622,7 @@ html[data-theme='light'] .card-rain::before { inset: -30% -10% 0; background:
 
 /* music */
 html[data-theme='light'] .music-panel, html[data-theme='light'] .music-button { background: rgba(255, 255, 255, .8); }
-@media (max-width: 640px) { html[data-theme='light'] .footer { background: linear-gradient(transparent, rgba(30, 70, 40, .85) 40%); } }
+@media (max-width: 640px) { html[data-theme='light'] .footer { color: #2f3a2a; } }
 @media (max-width: 640px) { html[data-theme='light'] .sun { top: 30%; right: 8%; width: 76px; height: 76px; } }
 /* the player stays mounted (paused) when it is closed, so reopening resumes the same spot */
 .music-panel.is-tucked { position: absolute; left: 0; bottom: 100%; width: 1px; height: 1px; padding: 0; overflow: hidden; opacity: 0; pointer-events: none; animation: none; }

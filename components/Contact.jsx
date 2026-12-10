@@ -64,7 +64,6 @@ export default function Contact() {
     </div>
     <footer className="footer">
       <span>© {new Date().getFullYear()} Chelsea Arlyn</span>
-      <span>Built with Next.js & GSAP · every mountain, raindrop and train is drawn in code</span>
     </footer>
   </section>;
 }

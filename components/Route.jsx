@@ -64,7 +64,7 @@ export default function Route() {
               <p className="station-when">{s.when}<span>Stop {String(i + 1).padStart(2, '0')}</span></p>
               <h3>{s.place}</h3>
               <p className="station-role">{s.role}</p>
-              <p>{s.text}</p>
+              {s.text && <p>{s.text}</p>}
             </article>
           </li>),
         ])}

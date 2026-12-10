@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 
 // Raindrops on a window pane: drops bead up, grow, then slide down leaving a trail.
-// Wiping the glass with the pointer clears drops.
+// Wiping the glass with the pointer (or a finger on touch screens) clears drops.
 export default function WindowRain() {
   const canvas = useRef(null);
 
@@ -63,16 +63,20 @@ export default function WindowRain() {
     };
     const move = (e) => { const b = host.getBoundingClientRect(); wipe.x = e.clientX - b.left; wipe.y = e.clientY - b.top; };
     const leave = () => { wipe.x = -999; wipe.y = -999; };
+    // On phones the browser cancels pointer events as soon as the finger starts scrolling,
+    // so follow the finger with touch events too (passive: the page still scrolls).
+    const touch = (e) => { const t = e.touches[0]; if (t) move(t); };
 
     resize();
     window.addEventListener('resize', resize);
     const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
     io.observe(host);
-    if (!reduce) { raf = requestAnimationFrame(loop); host.addEventListener('pointermove', move); host.addEventListener('pointerleave', leave); }
+    if (!reduce) { raf = requestAnimationFrame(loop); host.addEventListener('pointermove', move); host.addEventListener('pointerleave', leave); host.addEventListener('touchstart', touch, { passive: true }); host.addEventListener('touchmove', touch, { passive: true }); host.addEventListener('touchend', leave); host.addEventListener('touchcancel', leave); }
     return () => {
       cancelAnimationFrame(raf); io.disconnect();
       window.removeEventListener('resize', resize);
       host.removeEventListener('pointermove', move); host.removeEventListener('pointerleave', leave);
+      host.removeEventListener('touchstart', touch); host.removeEventListener('touchmove', touch); host.removeEventListener('touchend', leave); host.removeEventListener('touchcancel', leave);
     };
   }, []);
 
