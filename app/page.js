@@ -4,10 +4,11 @@ import Cursor from '../components/Cursor';
 import Nav from '../components/Nav';
 import Hero from '../components/Hero';
 import About from '../components/About';
-import Trail from '../components/Trail';
+import Route from '../components/Route';
+import Tickets from '../components/Tickets';
+import Board from '../components/Board';
 import Projects from '../components/Projects';
-import Skills from '../components/Skills';
-import Summit from '../components/Summit';
+import Contact from '../components/Contact';
 import MusicPlayer from '../components/MusicPlayer';
 
 export default function Page() {
@@ -20,10 +21,11 @@ export default function Page() {
       <main>
         <Hero />
         <About />
-        <Trail />
+        <Route />
+        <Tickets />
+        <Board />
         <Projects />
-        <Skills />
-        <Summit />
+        <Contact />
       </main>
       <MusicPlayer />
     </>

@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from '../lib/gsap';
 
-// A firefly that follows the pointer on devices with a precise pointer.
+// A lantern-like light that follows the pointer; clicks leave a raindrop ripple.
 export default function Cursor() {
   const dot = useRef(null);
   const glow = useRef(null);
@@ -18,6 +18,14 @@ export default function Cursor() {
       const hot = e.target.closest('a, button, [data-hot]');
       glow.current?.classList.toggle('is-hot', Boolean(hot));
     };
+    const ripple = (e) => {
+      const r = document.createElement('span');
+      r.className = 'cursor-ripple';
+      r.style.left = `${e.clientX}px`; r.style.top = `${e.clientY}px`;
+      document.body.appendChild(r);
+      r.addEventListener('animationend', () => r.remove());
+    };
+    window.addEventListener('pointerdown', ripple);
     const leave = () => gsap.to([dot.current, glow.current], { opacity: 0, duration: 0.2 });
     const enter = () => gsap.to([dot.current, glow.current], { opacity: 1, duration: 0.2 });
     window.addEventListener('pointermove', move);
@@ -28,6 +36,7 @@ export default function Cursor() {
       document.documentElement.classList.remove('has-firefly');
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerover', over);
+      window.removeEventListener('pointerdown', ripple);
       document.removeEventListener('pointerleave', leave);
       document.removeEventListener('pointerenter', enter);
     };

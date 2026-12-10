@@ -4,8 +4,8 @@ import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
 import { scrollToId } from '../lib/scroll';
 
 const items = [
-  ['top', 'Home'], ['about', 'About'], ['journey', 'Journey'],
-  ['projects', 'Projects'], ['skills', 'Skills'], ['contact', 'Contact'],
+  ['top', 'Home'], ['about', 'About'], ['route', 'Route'], ['highlights', 'Highlights'],
+  ['skills', 'Skills'], ['projects', 'Projects'], ['contact', 'Contact'],
 ];
 
 export default function Nav() {
@@ -22,19 +22,25 @@ export default function Nav() {
 
   useGSAP(() => {
     gsap.from(root.current, { y: -80, opacity: 0, duration: 0.9, ease: 'power3.out', delay: 0.2 });
-    items.forEach(([id]) => {
-      const section = document.getElementById(id);
-      if (!section) return;
-      ScrollTrigger.create({
-        trigger: section, start: 'top 45%', end: 'bottom 45%',
-        onToggle: (self) => self.isActive && setActive(id),
+    // wait one tick so pinned sections (the Route) have created their pin spacers
+    const timer = setTimeout(() => {
+      items.forEach(([id]) => {
+        const section = document.getElementById(id);
+        if (!section) return;
+        const box = section.parentElement?.classList.contains('pin-spacer') ? section.parentElement : section;
+        ScrollTrigger.create({
+          trigger: box, start: 'top 45%', end: 'bottom 45%', refreshPriority: -1,
+          onToggle: (self) => self.isActive && setActive(id),
+        });
       });
-    });
+      ScrollTrigger.refresh();
+    }, 0);
     // hide on scroll down, show on scroll up
     ScrollTrigger.create({
       start: 120, end: 'max',
       onUpdate: (self) => root.current?.classList.toggle('is-hidden', self.direction === 1 && self.scroll() > 400),
     });
+    return () => clearTimeout(timer);
   }, { scope: root });
 
   useEffect(() => { movePill(active); }, [active]);

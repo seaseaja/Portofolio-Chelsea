@@ -10,11 +10,11 @@ function Scene({ project }) {
   return <svg className="pc-scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <linearGradient id={`sky-${seed.replace(/\W/g, '')}`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor={`hsl(${h} 45% 14%)`} /><stop offset="1" stopColor={`hsl(${h} 55% 34%)`} />
+        <stop offset="0" stopColor={`hsl(${h} 35% 9%)`} /><stop offset="1" stopColor={`hsl(${h} 45% 26%)`} />
       </linearGradient>
     </defs>
     <rect width="400" height="220" fill={`url(#sky-${seed.replace(/\W/g, '')})`} />
-    <circle className="pc-sun" cx="300" cy="70" r="26" fill={`hsl(${(h + 40) % 360} 90% 82%)`} />
+    <circle className="pc-sun" cx="300" cy="64" r="20" fill={`hsl(${(h + 40) % 360} 80% 85%)`} opacity=".85" />
     <path className="pc-r1" d={ridgePath({ seed: `${seed}a`, width: 400, height: 220, base: 170, amp: 110, peaks: 3, detail: 30 })} fill={`hsl(${h} 35% 30%)`} />
     <path className="pc-r2" d={ridgePath({ seed: `${seed}b`, width: 400, height: 220, base: 200, amp: 80, peaks: 4, detail: 30 })} fill={`hsl(${h} 40% 18%)`} />
     <path className="pc-r3" d={ridgePath({ seed: `${seed}c`, width: 400, height: 220, base: 225, amp: 50, peaks: 5, detail: 30 })} fill={`hsl(${h} 45% 9%)`} />
@@ -75,8 +75,8 @@ export default function Projects() {
 
   return <section ref={root} id="projects" className="projects section">
     <header className="projects-head">
-      <p className="eyebrow">03 — Selected work</p>
-      <h2 className="title">Peaks I’ve <em>climbed.</em></h2>
+      <p className="eyebrow">05 · Selected work</p>
+      <h2 className="title">Carriages full of <em>things I built.</em></h2>
       <div className="filters" role="group" aria-label="Filter projects">
         {projectFilters.map((f) => <button key={f} className={f === filter ? 'is-on' : ''} aria-pressed={f === filter} onClick={() => choose(f)}>
           {f}<sup>{f === 'All' ? projects.length : projects.filter((p) => p.category.includes(f)).length}</sup>
@@ -85,7 +85,7 @@ export default function Projects() {
     </header>
     <div className="project-grid">
       {shown.map((p) => <article key={p.name} data-flip-id={p.name} className={`pcard ${p.featured ? 'featured' : ''}`} style={{ '--hue': p.hue }}>
-        <div className="pc-media"><Scene project={p} />{p.featured && <span className="pc-flag">Featured</span>}</div>
+        <div className="pc-media"><Scene project={p} /><span className="pc-rain" aria-hidden="true" />{p.featured && <span className="pc-flag">Featured</span>}</div>
         <div className="pc-body">
           <h3>{p.name}</h3>
           <p>{p.blurb}</p>
