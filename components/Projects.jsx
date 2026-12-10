@@ -2,23 +2,15 @@
 import { useRef, useState } from 'react';
 import { gsap, Flip, useGSAP, prefersReducedMotion } from '../lib/gsap';
 import { projects, projectFilters } from '../lib/content';
-import { ridgePath } from '../lib/terrain';
+import Image from 'next/image';
 
-function Scene({ project }) {
-  const h = project.hue;
-  const seed = project.name;
-  return <svg className="pc-scene" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id={`sky-${seed.replace(/\W/g, '')}`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor={`hsl(${h} 35% 9%)`} /><stop offset="1" stopColor={`hsl(${h} 45% 26%)`} />
-      </linearGradient>
-    </defs>
-    <rect width="400" height="220" fill={`url(#sky-${seed.replace(/\W/g, '')})`} />
-    <circle className="pc-sun" cx="300" cy="64" r="20" fill={`hsl(${(h + 40) % 360} 80% 85%)`} opacity=".85" />
-    <path className="pc-r1" d={ridgePath({ seed: `${seed}a`, width: 400, height: 220, base: 170, amp: 110, peaks: 3, detail: 30 })} fill={`hsl(${h} 35% 30%)`} />
-    <path className="pc-r2" d={ridgePath({ seed: `${seed}b`, width: 400, height: 220, base: 200, amp: 80, peaks: 4, detail: 30 })} fill={`hsl(${h} 40% 18%)`} />
-    <path className="pc-r3" d={ridgePath({ seed: `${seed}c`, width: 400, height: 220, base: 225, amp: 50, peaks: 5, detail: 30 })} fill={`hsl(${h} 45% 9%)`} />
-  </svg>;
+function Preview({ project }) {
+  const host = (project.demo || project.repo || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+  return <div className="pc-media">
+    <div className="pc-bar" aria-hidden="true"><i /><i /><i /><span>{project.demo ? host : 'localhost'}</span></div>
+    <div className="pc-shot"><Image src={project.image} alt={`Screenshot of ${project.name}`} fill sizes="(max-width: 900px) 92vw, 560px" /></div>
+    {project.featured && <span className="pc-flag">Featured</span>}
+  </div>;
 }
 
 export default function Projects() {
@@ -53,7 +45,7 @@ export default function Projects() {
     const handlers = cards.map((card) => {
       const rx = gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3' });
       const ry = gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3' });
-      const layers = [...card.querySelectorAll('.pc-r1, .pc-r2, .pc-r3, .pc-sun')];
+      const shot = card.querySelector('.pc-shot img');
       const move = (e) => {
         const b = card.getBoundingClientRect();
         const px = (e.clientX - b.left) / b.width - 0.5;
@@ -61,9 +53,9 @@ export default function Projects() {
         rx(-py * 10); ry(px * 12);
         card.style.setProperty('--gx', `${(px + 0.5) * 100}%`);
         card.style.setProperty('--gy', `${(py + 0.5) * 100}%`);
-        layers.forEach((l, i) => gsap.to(l, { x: px * (i === 3 ? -14 : 6 + i * 8), duration: 0.6, overwrite: 'auto' }));
+        if (shot) gsap.to(shot, { x: px * -10, y: py * -8, scale: 1.04, duration: 0.6, overwrite: 'auto' });
       };
-      const leave = () => { rx(0); ry(0); gsap.to(layers, { x: 0, duration: 0.8 }); };
+      const leave = () => { rx(0); ry(0); if (shot) gsap.to(shot, { x: 0, y: 0, scale: 1, duration: 0.8 }); };
       card.addEventListener('pointermove', move);
       card.addEventListener('pointerleave', leave);
       return () => { card.removeEventListener('pointermove', move); card.removeEventListener('pointerleave', leave); };
@@ -71,12 +63,13 @@ export default function Projects() {
     return () => handlers.forEach((off) => off());
   }, { scope: root });
 
-  const shown = projects.filter((p) => filter === 'All' || p.category.includes(filter));
+  const shown = projects.filter((p) => filter === 'All' || p.category.includes(filter))
+    .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
 
   return <section ref={root} id="projects" className="projects section">
     <header className="projects-head">
-      <p className="eyebrow">05 · Selected work</p>
-      <h2 className="title">Carriages full of <em>things I built.</em></h2>
+      <p className="eyebrow">05</p>
+      <h2 className="title">Projects</h2>
       <div className="filters" role="group" aria-label="Filter projects">
         {projectFilters.map((f) => <button key={f} className={f === filter ? 'is-on' : ''} aria-pressed={f === filter} onClick={() => choose(f)}>
           {f}<sup>{f === 'All' ? projects.length : projects.filter((p) => p.category.includes(f)).length}</sup>
@@ -84,16 +77,16 @@ export default function Projects() {
       </div>
     </header>
     <div className="project-grid">
-      {shown.map((p) => <article key={p.name} data-flip-id={p.name} className={`pcard ${p.featured ? 'featured' : ''}`} style={{ '--hue': p.hue }}>
-        <div className="pc-media"><Scene project={p} /><span className="pc-rain" aria-hidden="true" />{p.featured && <span className="pc-flag">Featured</span>}</div>
+      {shown.map((p) => <article key={p.name} data-flip-id={p.name} className={`pcard ${p.featured ? 'featured' : ''} ${p.image ? '' : 'no-shot'}`}>
+        {p.image ? <Preview project={p} /> : <p className="pc-kind">{p.category.join(' · ')}</p>}
         <div className="pc-body">
           <h3>{p.name}</h3>
           <p>{p.blurb}</p>
           <ul className="pc-tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
           <div className="pc-links">
-            {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="primary">Live demo ↗</a>}
+            {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="primary">Open site ↗</a>}
             {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer">Source code ↗</a>}
-            {p.link && <a href={p.link} target="_blank" rel="noopener noreferrer">See the story ↗</a>}
+            {p.link && <a href={p.link} target="_blank" rel="noopener noreferrer">Read more ↗</a>}
             {!p.demo && !p.repo && !p.link && <span className="pc-private">Private project</span>}
           </div>
         </div>

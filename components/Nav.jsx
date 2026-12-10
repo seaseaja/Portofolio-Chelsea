@@ -4,8 +4,8 @@ import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
 import { scrollToId } from '../lib/scroll';
 
 const items = [
-  ['top', 'Home'], ['about', 'About'], ['route', 'Route'], ['highlights', 'Highlights'],
-  ['skills', 'Skills'], ['projects', 'Projects'], ['contact', 'Contact'],
+  ['top', 'Home'], ['about', 'About'], ['experience', 'Experience'], ['skills', 'Skills'],
+  ['certifications', 'Certificates'], ['projects', 'Projects'], ['contact', 'Contact'],
 ];
 
 export default function Nav() {

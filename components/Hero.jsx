@@ -1,6 +1,5 @@
 'use client';
 import { useRef } from 'react';
-import Image from 'next/image';
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap';
 import { ridgePath, treePath, bushPath } from '../lib/terrain';
 import { scrollToId } from '../lib/scroll';
@@ -39,13 +38,11 @@ export default function Hero() {
       gsap.to('.tree-left', { rotation: 1.2, transformOrigin: '0% 100%', duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
       gsap.to('.tree-right', { rotation: -1.2, transformOrigin: '100% 100%', duration: 3.9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
       gsap.to('.cloud', { xPercent: (i) => (i % 2 ? 18 : -18), duration: (i) => 26 + i * 6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-      gsap.to('.hair-breeze', { skewX: 2, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     }
 
     // intro after the loader
     const intro = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
     intro.from('.hero .layer, .viaduct, .lake', { yPercent: 8, opacity: 0, duration: 1.6, stagger: 0.05 })
-      .from('.figure', { y: 80, opacity: 0, duration: 1.4 }, 0.3)
       .from('.hero-kicker', { y: 20, opacity: 0, duration: 0.6 }, 0.7)
       .from('.hero-name .char', { yPercent: 120, opacity: 0, rotate: 10, duration: 1, stagger: 0.04 }, 0.8)
       .from('.hero-roles li', { y: 14, opacity: 0, duration: 0.5, stagger: 0.08 }, 1.3)
@@ -59,12 +56,11 @@ export default function Hero() {
     const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.6 } });
     layers.forEach((l) => tl.to(l, { yPercent: Number(l.dataset.depth) * -12, scale: 1 + Number(l.dataset.depth) * 0.12, ease: 'none' }, 0));
     tl.to('.hero-copy', { yPercent: -40, opacity: 0, ease: 'none' }, 0)
-      .to('.figure', { yPercent: 18, scale: 1.25, ease: 'none' }, 0)
       .to('.viaduct, .lake', { yPercent: -10, ease: 'none' }, 0);
 
     // pointer parallax
     if (!window.matchMedia('(pointer: fine)').matches) return () => window.removeEventListener('intro:done', play);
-    const movers = [...layers, ...root.current.querySelectorAll('.viaduct, .lake, .figure')].map((el) => {
+    const movers = [...layers, ...root.current.querySelectorAll('.viaduct, .lake')].map((el) => {
       const depth = Number(el.dataset.depth || 0.5);
       return { depth, x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3' }) };
     });
@@ -103,8 +99,8 @@ export default function Hero() {
       </h1>
       <ul className="hero-roles">{profile.roles.map((r) => <li key={r}>{r}</li>)}</ul>
       <div className="hero-actions">
-        <button className="btn btn-glow" onClick={() => scrollToId('projects')}>Board my projects <span aria-hidden="true">→</span></button>
-        <button className="btn btn-ghost" onClick={() => scrollToId('about')}>Who’s on board?</button>
+        <button className="btn btn-glow" onClick={() => scrollToId('projects')}>View projects <span aria-hidden="true">→</span></button>
+        <button className="btn btn-ghost" onClick={() => scrollToId('about')}>About me</button>
       </div>
     </div>
 
@@ -125,12 +121,8 @@ export default function Hero() {
       <path d={bushPath({ seed: 5, base: 850 })} />
     </Slice>
 
-    <div className="figure" data-depth="0.9">
-      <div className="hair-breeze"><Image src="/chelsea-back.png" alt="Chelsea, seen from behind, watching the night train" width={206} height={660} priority /></div>
-      <div className="figure-reflection" aria-hidden="true"><Image src="/chelsea-back.png" alt="" width={206} height={660} /></div>
-    </div>
 
     <Rain density={1.1} ground={0.9} lightning />
-    <p className="hero-hint" aria-hidden="true"><span>click the sky for thunder · click the train to speed it up</span><i /></p>
+    <p className="hero-hint" aria-hidden="true"><span>click the sky for thunder · click the train</span><i /></p>
   </section>;
 }

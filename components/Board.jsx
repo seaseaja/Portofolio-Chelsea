@@ -1,7 +1,7 @@
 'use client';
 import { useRef } from 'react';
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '../lib/gsap';
-import { departures, certifications } from '../lib/content';
+import { departures } from '../lib/content';
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·';
 
@@ -36,28 +36,18 @@ export default function Board() {
 
   return <section ref={root} id="skills" className="boards section">
     <header className="board-head">
-      <p className="eyebrow">04 · Skills & certifications</p>
-      <h2 className="title">Departures <em>on the board.</em></h2>
-      <p className="lead">Hover a row to flip it again.</p>
-    </header>
+      <p className="eyebrow">03</p>
+      <h2 className="title">Skills</h2>
+          </header>
     <div className="board" role="table" aria-label="Skills">
       <div className="board-top" role="row">
-        <span role="columnheader">Line</span><span role="columnheader">Destination</span><span role="columnheader">Calling at</span>
+        <span role="columnheader"></span><span role="columnheader">Area</span><span role="columnheader">Tools</span>
         <span className="board-clock" aria-hidden="true">20<span className="board-clock-colon">:</span>26</span>
       </div>
       {departures.map((d) => <div key={d.line} className="board-row" role="row" onMouseEnter={reflap}>
         <span className="board-line" role="cell" data-text={d.line}>{d.line}</span>
         <span className="board-to" role="cell" data-text={d.to.toUpperCase()}>{d.to.toUpperCase()}</span>
         <span className="board-via" role="cell">{d.via}</span>
-        <span className="board-status" aria-hidden="true">On time</span>
-      </div>)}
-    </div>
-    <div className="board certs" role="table" aria-label="Certifications">
-      <div className="board-top" role="row"><span role="columnheader">Certification</span><span role="columnheader">Issued by</span><span role="columnheader">Date</span><span className="board-count">{certifications.length} total</span></div>
-      {certifications.map(([name, by, date]) => <div key={name} className="board-row" role="row" onMouseEnter={reflap}>
-        <span className="board-to" role="cell" data-text={name.toUpperCase()}>{name.toUpperCase()}</span>
-        <span className="board-via" role="cell">{by}</span>
-        <span className="board-date" role="cell" data-text={date.toUpperCase()}>{date.toUpperCase()}</span>
       </div>)}
     </div>
   </section>;
