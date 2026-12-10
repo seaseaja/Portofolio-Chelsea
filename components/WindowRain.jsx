@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { prefersReducedMotion } from '../lib/gsap';
 
 // Raindrops on a window pane: drops bead up, grow, then slide down leaving a trail.
 // Wiping the glass with the pointer clears drops.
@@ -12,7 +11,7 @@ export default function WindowRain() {
     const host = el.parentElement;
     const ctx = el.getContext('2d');
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const reduce = prefersReducedMotion();
+    const reduce = false; // ambient weather keeps running, as requested
     let w = 0; let h = 0; let raf = 0; let visible = false;
     const drops = [];
     const wipe = { x: -999, y: -999 };

@@ -5,6 +5,8 @@ import { ridgePath } from '../lib/terrain';
 import { profile } from '../lib/content';
 import Rain from './Rain';
 import Train from './Train';
+import Meadow from './Meadow';
+import { useTheme } from '../lib/theme';
 
 const contacts = [
   ['LinkedIn', profile.links.linkedin, 'Let’s connect'],
@@ -15,15 +17,16 @@ const contacts = [
 
 export default function Contact() {
   const root = useRef(null);
+  const theme = useTheme();
   useGSAP(() => {
+    // the train keeps running through the station, cab first (left to right)
+    const arrival = root.current.querySelector('.arrival');
+    gsap.fromTo(arrival, { x: () => -arrival.offsetWidth - 80 }, { x: () => window.innerWidth + 80, duration: () => 10 + arrival.offsetWidth / 220, ease: 'none', repeat: -1, repeatDelay: 1.6, invalidateOnRefresh: true });
     if (prefersReducedMotion()) return undefined;
     gsap.from('.contact-title .line > span', { yPercent: 110, stagger: 0.12, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: '.contact-title', start: 'top 82%' } });
     gsap.from('.contact-card', { y: 40, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.contact-list', start: 'top 92%' } });
     gsap.from('.station-sign', { rotationX: -90, transformOrigin: '50% 0%', duration: 1.2, ease: 'elastic.out(1, .5)', scrollTrigger: { trigger: root.current, start: 'top 70%' } });
     gsap.to('.station-sign', { rotation: 1.5, transformOrigin: '50% 0%', yoyo: true, repeat: -1, duration: 2.4, ease: 'sine.inOut' });
-    // the train keeps running through the station, cab first (left to right)
-    const arrival = root.current.querySelector('.arrival');
-    gsap.fromTo(arrival, { x: () => -arrival.offsetWidth - 80 }, { x: () => window.innerWidth + 80, duration: () => 10 + arrival.offsetWidth / 220, ease: 'none', repeat: -1, repeatDelay: 1.6, invalidateOnRefresh: true });
     if (!window.matchMedia('(pointer: fine)').matches) return undefined;
     const offs = gsap.utils.toArray('.contact-card').map((card) => {
       const x = gsap.quickTo(card, 'x', { duration: 0.5 }); const y = gsap.quickTo(card, 'y', { duration: 0.5 });
@@ -44,7 +47,7 @@ export default function Contact() {
       <div className="arrival"><Train /></div>
       <div className="platform-edge" />
     </div>
-    <Rain density={0.6} ground={0.97} />
+    {theme === 'light' ? <Meadow density={0.8} /> : <Rain density={0.6} ground={0.97} />}
     <div className="contact-inner">
       <div className="station-sign" aria-hidden="true"><small>Platform 1</small>Chelsea Arlyn</div>
       <p className="eyebrow">06 · Last stop</p>
@@ -55,7 +58,7 @@ export default function Contact() {
       <p className="lead">{profile.lookingFor} Based in {profile.location}.</p>
       <ul className="contact-list">
         {contacts.map(([name, href, note]) => <li key={name}>
-          <a className="contact-card" href={href} target="_blank" rel="noopener noreferrer"><small>{note}</small><strong>{name}</strong><span aria-hidden="true">↗</span></a>
+          <a className="contact-card" href={href} target="_blank" rel="noopener noreferrer"><span className="card-rain" aria-hidden="true" /><small>{note}</small><strong>{name}</strong><span aria-hidden="true">↗</span></a>
         </li>)}
       </ul>
     </div>

@@ -41,6 +41,7 @@ export default function Board() {
       <p className="lead">Hover a row to flip it again. Click a certificate to verify it.</p>
     </header>
     <div className="board" role="table" aria-label="Skills">
+      <span className="card-rain" aria-hidden="true" />
       <div className="board-top" role="row">
         <span role="columnheader">Line</span><span role="columnheader">Destination</span><span role="columnheader">Calling at</span>
         <span className="board-clock" aria-hidden="true">20<span className="board-clock-colon">:</span>26</span>
@@ -53,6 +54,7 @@ export default function Board() {
       </div>)}
     </div>
     <div className="board certs" role="table" aria-label="Certifications">
+      <span className="card-rain" aria-hidden="true" />
       <div className="board-top" role="row"><span role="columnheader">Certification</span><span role="columnheader">Issued by</span><span role="columnheader">Date</span><span className="board-count">{certifications.length} total</span></div>
       {certifications.map(([name, by, date, id, url]) => {
         const cells = <>

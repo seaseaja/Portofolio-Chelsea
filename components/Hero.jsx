@@ -5,6 +5,8 @@ import { ridgePath, treePath, bushPath } from '../lib/terrain';
 import { scrollToId } from '../lib/scroll';
 import { profile } from '../lib/content';
 import Rain from './Rain';
+import Meadow from './Meadow';
+import { useTheme } from '../lib/theme';
 import Train from './Train';
 
 const W = 1600;
@@ -16,13 +18,14 @@ function Slice({ children, className, depth }) {
 
 export default function Hero() {
   const root = useRef(null);
+  const theme = useTheme();
 
   useGSAP(() => {
     const reduce = prefersReducedMotion();
     const layers = gsap.utils.toArray('.hero .layer');
 
-    // the train: crosses the viaduct again and again, its reflection follows
-    if (!reduce) {
+    // ambient motion always runs: the train crosses again and again, its reflection follows
+    {
       const run = () => {
         const span = window.innerWidth;
         const trainW = root.current.querySelector('.train-run').offsetWidth;
@@ -60,7 +63,7 @@ export default function Hero() {
 
     // pointer parallax
     if (!window.matchMedia('(pointer: fine)').matches) return () => window.removeEventListener('intro:done', play);
-    const movers = [...layers, ...root.current.querySelectorAll('.viaduct, .lake')].map((el) => {
+    const movers = [...layers, ...root.current.querySelectorAll('.viaduct, .lake, .sun')].map((el) => {
       const depth = Number(el.dataset.depth || 0.5);
       return { depth, x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3' }) };
     });
@@ -79,12 +82,14 @@ export default function Hero() {
   const chars = (word) => [...word].map((c, i) => <span className="char" key={i}>{c}</span>);
 
   return <section ref={root} className="hero" id="top">
-    <div className="sky" aria-hidden="true"><span className="cloud c1" /><span className="cloud c2" /><span className="cloud c3" /><span className="cloud c4" /></div>
+    <div className="sky" aria-hidden="true"><span className="sun" /><span className="cloud c1" /><span className="cloud c2" /><span className="cloud c3" /><span className="cloud c4" /></div>
 
     <Slice className="far" depth="0.1">
       <defs>
         <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#56688c" /><stop offset=".6" stopColor="#25324d" /></linearGradient>
         <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#33425f" /><stop offset=".6" stopColor="#151e31" /></linearGradient>
+        <linearGradient id="far-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a9c9c4" /><stop offset=".6" stopColor="#7fae9c" /></linearGradient>
+        <linearGradient id="mid-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7fb27a" /><stop offset=".7" stopColor="#4c8a52" /></linearGradient>
       </defs>
       <path d={ridgePath({ seed: 11, base: 600, amp: 300, peaks: 3 })} fill="url(#far)" />
     </Slice>
@@ -126,7 +131,8 @@ export default function Hero() {
     </Slice>
 
 
-    <Rain density={1.1} ground={0.9} lightning />
-    <p className="hero-hint" aria-hidden="true"><span>click the sky for thunder · click the train to speed it up</span><i /></p>
+    <div className="grass" aria-hidden="true" />
+    {theme === 'light' ? <Meadow density={1.2} birds /> : <Rain density={1.1} ground={0.9} lightning />}
+    <p className="hero-hint" aria-hidden="true"><span className="only-dark">click the sky for thunder · click the train to speed it up</span><span className="only-light">click the sky to send the birds off · click the train to speed it up</span><i /></p>
   </section>;
 }

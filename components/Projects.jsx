@@ -8,7 +8,7 @@ function Preview({ project }) {
   const host = (project.demo || project.repo || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
   return <div className="pc-media">
     <div className="pc-bar" aria-hidden="true"><i /><i /><i /><span>{project.demo ? host : 'localhost'}</span></div>
-    <div className="pc-shot"><Image src={project.image} alt={`Screenshot of ${project.name}`} fill sizes="(max-width: 900px) 92vw, 560px" /><span className="pc-rain" aria-hidden="true" /></div>
+    <div className="pc-shot"><Image src={project.image} alt={`Screenshot of ${project.name}`} fill sizes="(max-width: 900px) 92vw, 560px" /></div>
     {project.featured && <span className="pc-flag">Featured</span>}
   </div>;
 }
@@ -78,7 +78,8 @@ export default function Projects() {
     </header>
     <div className="project-grid">
       {shown.map((p) => <article key={p.name} data-flip-id={p.name} className={`pcard ${p.featured ? 'featured' : ''} ${p.image ? '' : 'no-shot'}`}>
-        {p.image ? <Preview project={p} /> : <><span className="pc-rain" aria-hidden="true" /><p className="pc-kind">{p.category.join(' · ')}</p></>}
+        <span className="card-rain" aria-hidden="true" />
+        {p.image ? <Preview project={p} /> : <><p className="pc-kind">{p.category.join(' · ')}</p></>}
         <div className="pc-body">
           <h3>{p.name}</h3>
           <p>{p.blurb}</p>

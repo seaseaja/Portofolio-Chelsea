@@ -4,9 +4,11 @@ import Image from 'next/image';
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap';
 import { profile, stats, strengths } from '../lib/content';
 import WindowRain from './WindowRain';
+import { useTheme } from '../lib/theme';
 
 export default function About() {
   const root = useRef(null);
+  const theme = useTheme();
 
   useGSAP(() => {
     const reduce = prefersReducedMotion();
@@ -30,22 +32,22 @@ export default function About() {
       <figure className="pane" data-hot>
         <div className="pane-scene"><Image src="/chelsea-arlyn.png" alt="Portrait of Chelsea Arlyn" fill sizes="(max-width: 900px) 90vw, 460px" /></div>
         <span className="pane-fog" aria-hidden="true" />
-        <WindowRain />
+        {theme === 'light' ? <span className="pane-sun" aria-hidden="true" /> : <WindowRain />}
         <span className="pane-frame" aria-hidden="true" />
-        <figcaption>wipe the glass ↖</figcaption>
+        <figcaption><span className="only-dark">wipe the glass ↖</span><span className="only-light">a sunny window seat</span></figcaption>
       </figure>
       <div className="about-copy">
         <p className="eyebrow reveal">01 · Who’s on board</p>
         <h2 className="title reveal">Building where <em>design, code</em> and <em>data</em> meet.</h2>
         {profile.about.map((p) => <p className="lead reveal" key={p.slice(0, 24)}>{p}</p>)}
         <dl className="stats reveal">
-          {stats.map((s) => <div key={s.label}><dt className="sr-only">{s.label}</dt>
+          {stats.map((s) => <div key={s.label}><span className="card-rain" aria-hidden="true" /><dt className="sr-only">{s.label}</dt>
             <dd><span className="stat-value" data-value={s.value} data-decimals={s.decimals || 0}>{s.value.toFixed(s.decimals || 0)}</span>{s.suffix}<small>{s.label}</small></dd></div>)}
         </dl>
       </div>
     </div>
     <ul className="strengths">
-      {strengths.map((s, i) => <li key={s.title} className="strength" data-hot><span>{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      {strengths.map((s, i) => <li key={s.title} className="strength" data-hot><span className="card-rain" aria-hidden="true" /><span>{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
     </ul>
   </section>;
 }

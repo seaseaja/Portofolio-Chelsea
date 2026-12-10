@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { prefersReducedMotion } from '../lib/gsap';
 
 /**
  * Rain on a canvas: streaks in three depths, splashes on the ground line,
@@ -15,7 +14,7 @@ export default function Rain({ density = 1, ground = 0.92, lightning = false, cl
     const host = el.parentElement;
     const ctx = el.getContext('2d');
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const reduce = prefersReducedMotion();
+    const reduce = false; // ambient weather keeps running, as requested
     let w = 0; let h = 0; let raf = 0; let visible = true;
     let wind = -0.18; let windTarget = -0.18;
     let nextBolt = 5000 + Math.random() * 6000; let lastBolt = 0;

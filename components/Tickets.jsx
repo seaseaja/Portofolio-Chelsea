@@ -27,6 +27,7 @@ export default function Tickets() {
     </header>
     <ul className="ticket-grid">
       {tickets.map((t, i) => <li key={t.title} className="ticket" data-hot>
+        <span className="card-rain" aria-hidden="true" />
         <div className="ticket-main">
           <p className="ticket-by">{t.by}</p>
           <h3>{t.title}</h3>

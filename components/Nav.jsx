@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap';
 import { scrollToId } from '../lib/scroll';
+import { setTheme, useTheme } from '../lib/theme';
 
 const items = [
   ['top', 'Home'], ['about', 'About'], ['route', 'Route'], ['highlights', 'Highlights'],
@@ -13,6 +14,7 @@ export default function Nav() {
   const pill = useRef(null);
   const [active, setActive] = useState('top');
   const [open, setOpen] = useState(false);
+  const theme = useTheme();
 
   const movePill = (id) => {
     const link = root.current?.querySelector(`[data-target="${id}"]`);
@@ -65,6 +67,9 @@ export default function Nav() {
           onClick={(e) => { e.preventDefault(); go(id); }}>{label}</a>
       ))}
     </nav>
+    <button className="theme-toggle" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={theme === 'light' ? 'Switch to night mode' : 'Switch to day mode'} title={theme === 'light' ? 'Night mode' : 'Day mode'} data-hot>
+      <span className="tt-track" aria-hidden="true"><span className="tt-knob"><svg className="tt-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" />{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <rect key={a} x="11" y="1.5" width="2" height="4" rx="1" transform={`rotate(${a} 12 12)`} />)}</svg><svg className="tt-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg></span></span>
+    </button>
     <button className="nav-toggle" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}>
       <span /><span /><span className="sr-only">Menu</span>
     </button>

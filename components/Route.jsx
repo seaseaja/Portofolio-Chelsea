@@ -60,6 +60,7 @@ export default function Route() {
           ...line.stops.map((s, i) => <li key={line.name + s.place} className={`station ${i % 2 ? 'down' : 'up'} ${i === line.stops.length - 1 ? 'line-last' : ''}`}>
             <span className="station-pin" aria-hidden="true" />
             <article className="station-card" data-hot>
+              <span className="card-rain" aria-hidden="true" />
               <p className="station-when">{s.when}<span>Stop {String(i + 1).padStart(2, '0')}</span></p>
               <h3>{s.place}</h3>
               <p className="station-role">{s.role}</p>

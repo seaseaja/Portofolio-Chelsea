@@ -433,6 +433,180 @@ a.board-row:hover .go { color: var(--amber); }
   .contact-card { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  /* ambient weather (rain, trains, petals) keeps running; only UI transitions are shortened */
+  *, *::before, *::after { transition-duration: .001ms !important; }
 }
 a.btn { text-decoration: none; }
+
+/* ========== Rain on every card ========== */
+.strength, .stats div, .board, .contact-card { position: relative; }
+.strength, .stats div, .station-card, .ticket, .board, .pcard, .contact-card { isolation: isolate; }
+.card-rain { position: absolute; inset: 0; z-index: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.card-rain::before { content: ''; position: absolute; inset: -40% -10% 0; background: repeating-linear-gradient(100deg, transparent 0 22px, rgba(150, 175, 215, .2) 22px 23px); animation: rainfall .6s linear infinite; }
+.ticket .card-rain::before { background: repeating-linear-gradient(100deg, transparent 0 22px, rgba(90, 110, 150, .16) 22px 23px); }
+.pcard .card-rain { z-index: 3; }
+.contact-card span.card-rain { grid-area: auto; font-size: inherit; }
+.contact-card:hover span.card-rain { transform: none; }
+.stats div > dd, .strength > *:not(.card-rain), .station-card > *:not(.card-rain), .ticket > *:not(.card-rain), .contact-card > *:not(.card-rain) { position: relative; z-index: 1; }
+
+/* ========== Theme toggle ========== */
+.theme-toggle { flex: none; display: grid; place-items: center; width: 56px; height: 42px; margin-left: 2px; padding: 0; border: 0; background: none; }
+.tt-track { position: relative; width: 50px; height: 28px; border-radius: 999px; background: #1b2436; border: 1px solid var(--line); transition: background .5s var(--ease); }
+.tt-knob { position: absolute; top: 2px; left: 2px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px rgba(255, 197, 110, .7); transition: transform .5s var(--ease), background .5s; }
+.tt-knob svg { position: absolute; width: 14px; height: 14px; fill: #1a1205; transition: opacity .4s, transform .5s var(--ease); }
+.tt-sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+html[data-theme='light'] .tt-track { background: #bfe0ef; }
+html[data-theme='light'] .tt-knob { transform: translateX(22px); background: #ffb238; box-shadow: 0 0 14px rgba(255, 178, 56, .8); }
+html[data-theme='light'] .tt-sun { opacity: 1; transform: none; }
+html[data-theme='light'] .tt-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+.only-light { display: none; }
+html[data-theme='light'] .only-light { display: inline; }
+html[data-theme='light'] .only-dark { display: none; }
+.sun, .grass, .pane-sun { display: none; }
+.meadow-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9; }
+.contact .meadow-canvas { z-index: 1; }
+@media (max-width: 900px) { .theme-toggle { margin-left: 0; } }
+
+/* ========== Day mode: green countryside ========== */
+html[data-theme='light'] {
+  --night: #f5f1e4; --night-2: #e9f0dc; --night-3: #dce8cf;
+  --ink: #1d2b1f; --muted: #5a6b58; --line: rgba(29, 43, 31, .14);
+  --amber: #d9801a; --amber-soft: #3f7f3c; --teal: #2f8a66; --rain: #8fb5d9;
+  color-scheme: light;
+}
+html[data-theme='light'] body::after { opacity: .035; }
+html[data-theme='light'] ::selection { color: #fff; }
+html[data-theme='light'] .btn-glow { background: #ffb238; color: #2a1a03; box-shadow: 0 10px 34px -10px rgba(217, 128, 26, .7); }
+html[data-theme='light'] .btn-ghost { background: rgba(255, 255, 255, .6); color: var(--ink); }
+html[data-theme='light'] .btn-ghost:hover { background: rgba(255, 255, 255, .9); }
+html[data-theme='light'] .cursor-glow { border-color: rgba(63, 127, 60, .45); background: radial-gradient(circle, rgba(255, 200, 90, .18), transparent 70%); }
+html[data-theme='light'] .cursor-ripple { border-color: rgba(63, 127, 60, .7); }
+
+/* loader */
+html[data-theme='light'] .door { background: linear-gradient(180deg, #f4ecd8, #e6dcc2); }
+html[data-theme='light'] .door-left { border-right-color: #c9b993; } html[data-theme='light'] .door-right { border-left-color: #c9b993; }
+html[data-theme='light'] .door-window { border-color: #c9b993; background: linear-gradient(180deg, #bfe3f5, #e8f4dc 70%, #8fc27f); }
+html[data-theme='light'] .door-window::before { background: radial-gradient(circle at 70% 30%, rgba(255, 230, 150, .9) 0 14px, transparent 15px); animation: none; inset: 0; }
+html[data-theme='light'] .loader-track { background: rgba(29, 43, 31, .15); }
+
+/* nav */
+html[data-theme='light'] .nav { background: rgba(255, 255, 255, .62); }
+html[data-theme='light'] .nav-brand svg { fill: #3f7f3c; }
+html[data-theme='light'] .nav-links a:hover, html[data-theme='light'] .nav-links a.is-active { color: #2a1a03; }
+html[data-theme='light'] .nav-pill { background: #ffb238; box-shadow: 0 0 20px rgba(255, 178, 56, .45); }
+html[data-theme='light'] .nav-toggle { background: rgba(29, 43, 31, .08); }
+html[data-theme='light'] .nav-sheet:not([hidden]) { background: rgba(250, 248, 240, .97); }
+
+/* hero: morning valley */
+html[data-theme='light'] .sky { background:
+  radial-gradient(ellipse 50% 40% at 76% 18%, rgba(255, 236, 170, .75), transparent 70%),
+  linear-gradient(180deg, #9fd3ee 0%, #c6e7f2 42%, #eef3df 70%, #f6efd5 100%); }
+html[data-theme='light'] .sun { display: block; position: absolute; top: 9%; right: 18%; width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, #fffbe6 0 38%, #ffe59a 39% 52%, rgba(255, 220, 120, .35) 53%, transparent 72%); filter: drop-shadow(0 0 40px rgba(255, 214, 110, .9)); animation: sunpulse 6s ease-in-out infinite; }
+html[data-theme='light'] .sun::after { content: ''; position: absolute; inset: -90px; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 236, 170, .28) 0 6deg, transparent 6deg 22deg); -webkit-mask: radial-gradient(circle, #000 25%, transparent 70%); mask: radial-gradient(circle, #000 25%, transparent 70%); animation: spin 60s linear infinite; }
+@keyframes sunpulse { 50% { transform: scale(1.06); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+html[data-theme='light'] .cloud { background: radial-gradient(ellipse, rgba(255, 255, 255, .95), transparent 66%); filter: blur(10px); }
+html[data-theme='light'] .c3, html[data-theme='light'] .c4 { opacity: .55; }
+html[data-theme='light'] .far path { fill: url(#far-l); }
+html[data-theme='light'] .mid path { fill: url(#mid-l); }
+html[data-theme='light'] .near path { fill: #3d7a45; }
+html[data-theme='light'] .frame path { fill: #24502c; }
+html[data-theme='light'] .mist-band { background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, .7), transparent 70%); }
+html[data-theme='light'] .hero-kicker { background: rgba(255, 255, 255, .55); color: var(--ink); }
+html[data-theme='light'] .hero-name { color: #1d2b1f; text-shadow: 0 2px 24px rgba(255, 255, 255, .6); }
+html[data-theme='light'] .hero-name .italic { color: #3f7f3c; }
+html[data-theme='light'] .hero-quote p { color: #2d3d2e; }
+html[data-theme='light'] .hero-quote footer { color: #b96510; }
+html[data-theme='light'] .hero-hint { color: rgba(29, 43, 31, .6); }
+html[data-theme='light'] .deck { background: linear-gradient(#cdbb94, #a8956d); box-shadow: 0 -1px 0 rgba(255, 255, 255, .6); }
+html[data-theme='light'] .arches { background:
+    radial-gradient(ellipse 46px 40px at 50% 100%, transparent 98%, #b39f77 100%) 0 0 / 120px 52px repeat-x,
+    linear-gradient(90deg, #b39f77 0 16px, transparent 16px) 52px 52px / 120px 68px repeat-x; }
+html[data-theme='light'] .lake { background: linear-gradient(180deg, rgba(126, 186, 210, .9), rgba(70, 140, 120, .95)); }
+html[data-theme='light'] .lake .train-run.reflection { opacity: .25; }
+html[data-theme='light'] .shimmer { background: repeating-linear-gradient(180deg, transparent 0 7px, rgba(255, 255, 255, .25) 7px 8px); }
+html[data-theme='light'] .grass { display: block; position: absolute; z-index: 8; left: -2%; right: -2%; bottom: -6px; height: 70px; pointer-events: none;
+  background:
+    repeating-linear-gradient(80deg, transparent 0 5px, #2f6a35 5px 7px, transparent 7px 12px) 0 100% / 100% 100% no-repeat,
+    linear-gradient(transparent, #2a5d30 70%);
+  -webkit-mask: linear-gradient(transparent, #000 35%); mask: linear-gradient(transparent, #000 35%); transform-origin: bottom; animation: sway 3.2s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: skewX(-4deg); } to { transform: skewX(4deg); } }
+html[data-theme='light'] .hero::after { background: linear-gradient(transparent, var(--night)); }
+
+/* the train by day */
+html[data-theme='light'] .t-body { fill: #f3efe6; stroke: #a99f8c; }
+html[data-theme='light'] .t-stripe { fill: #2f8a66; }
+html[data-theme='light'] .t-window { fill: #8cc6e3; filter: none; }
+html[data-theme='light'] .t-cabglass { fill: #bfe3f5; opacity: 1; }
+html[data-theme='light'] .t-door { fill: #e1dbcd; stroke: #a99f8c; }
+html[data-theme='light'] .t-wheel { fill: #3b3a36; stroke: #6d6a62; }
+html[data-theme='light'] .t-panto { stroke: #6d6a62; }
+html[data-theme='light'] .t-lamp { fill: #fff3c9; filter: none; }
+html[data-theme='light'] .t-beam { opacity: 0; }
+.t-tail { fill: #ff4b4b; filter: drop-shadow(0 0 5px rgba(255, 75, 75, .9)); }
+
+/* about */
+html[data-theme='light'] .pane { background: #cfe6ef; box-shadow: 0 40px 90px -40px rgba(40, 60, 30, .45); }
+html[data-theme='light'] .pane-scene img { filter: none; }
+html[data-theme='light'] .pane-fog { background: linear-gradient(180deg, rgba(255, 244, 210, .18), rgba(255, 255, 255, 0)); backdrop-filter: none; }
+html[data-theme='light'] .pane-sun { display: block; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 245, 200, .45) 42%, transparent 52%, transparent 60%, rgba(255, 245, 200, .3) 66%, transparent 74%);
+  background-size: 250% 100%; animation: glare 7s ease-in-out infinite alternate; }
+@keyframes glare { from { background-position: 100% 0; } to { background-position: 0 0; } }
+html[data-theme='light'] .pane-frame { border-color: #8a6a45; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4); }
+html[data-theme='light'] .pane figcaption { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .4); }
+html[data-theme='light'] .stats div, html[data-theme='light'] .strength { background: rgba(255, 255, 255, .7); box-shadow: 0 18px 40px -28px rgba(40, 60, 30, .4); }
+html[data-theme='light'] .strength:hover { background: #fffaf0; border-color: rgba(217, 128, 26, .45); }
+
+/* route */
+html[data-theme='light'] .station::before, html[data-theme='light'] .line-sign::before {
+  background: linear-gradient(#8b7a5c, #8b7a5c) top / 100% 2px no-repeat, linear-gradient(#8b7a5c, #8b7a5c) bottom / 100% 2px no-repeat, repeating-linear-gradient(90deg, #b9a47c 0 18px, transparent 18px 30px); }
+html[data-theme='light'] .station-pin { background: #fff; border-color: #9fb59a; }
+html[data-theme='light'] .station-card { background: rgba(255, 255, 255, .86); box-shadow: 0 20px 40px -28px rgba(40, 60, 30, .45); }
+html[data-theme='light'] .station.arrived .station-card { box-shadow: 0 24px 50px -24px rgba(217, 128, 26, .45); }
+@media (max-width: 900px) {
+  html[data-theme='light'] .station::before { background: repeating-linear-gradient(180deg, #b9a47c 0 18px, transparent 18px 30px); }
+}
+
+/* tickets */
+html[data-theme='light'] .ticket { background: #fffaf0; box-shadow: 0 30px 60px -34px rgba(40, 60, 30, .5); }
+
+/* boards stay like a real station display, just lifted */
+html[data-theme='light'] .board { box-shadow: 0 30px 60px -30px rgba(40, 60, 30, .55); }
+html[data-theme='light'] .board, html[data-theme='light'] .board-line { --ink: #e8edf6; --muted: #93a1ba; --amber: #ffc56e; }
+
+/* projects */
+html[data-theme='light'] .filters { background: rgba(255, 255, 255, .6); }
+html[data-theme='light'] .filters button.is-on { background: #ffb238; color: #2a1a03; }
+html[data-theme='light'] .pcard { background: #fffdf7; box-shadow: 0 24px 50px -36px rgba(40, 60, 30, .5); }
+html[data-theme='light'] .pc-media { background: #eef2e6; }
+html[data-theme='light'] .pc-bar { background: #e7eadf; }
+html[data-theme='light'] .pc-bar span { background: #fff; }
+html[data-theme='light'] .pc-shot::after { background: linear-gradient(180deg, transparent, rgba(255, 250, 235, .15)); }
+html[data-theme='light'] .pc-tags li { background: rgba(63, 127, 60, .1); color: #2f6a35; }
+html[data-theme='light'] .pc-links a.primary { background: #ffb238; border-color: #ffb238; color: #2a1a03; }
+html[data-theme='light'] .pc-glare { background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 240, 190, .35), transparent 40%); }
+
+/* contact: a little station in the hills */
+html[data-theme='light'] .contact { background: linear-gradient(180deg, var(--night) 0%, #d6ecf3 40%, #bfe1ee 70%, #e9f2d6 100%); }
+html[data-theme='light'] .ch-1 { fill: #6fa86a; } html[data-theme='light'] .ch-2 { fill: #3f7f45; }
+html[data-theme='light'] .platform-edge { background: linear-gradient(#d8cfbd, #b9ae96 30%); box-shadow: 0 -2px 0 #f2c94c; }
+html[data-theme='light'] .contact-inner .lead { color: #34463a; }
+html[data-theme='light'] .contact-card { background: rgba(255, 255, 255, .72); }
+html[data-theme='light'] .contact-card:hover { background: #ffb238; color: #2a1a03; }
+html[data-theme='light'] .footer { color: rgba(255, 255, 255, .85); }
+html[data-theme='light'] .station-sign { background: #1d6b45; }
+
+/* day mode: card "rain" becomes drifting petals and sunlight */
+html[data-theme='light'] .card-rain::before { inset: -30% -10% 0; background:
+  radial-gradient(circle, rgba(255, 196, 120, .55) 0 2px, transparent 3px) 0 0 / 90px 70px,
+  radial-gradient(ellipse 4px 2px, rgba(120, 170, 90, .45) 0 100%, transparent) 40px 30px / 110px 90px;
+  animation: petals 5s linear infinite; }
+@keyframes petals { to { transform: translate(40px, 70px); } }
+
+/* music */
+html[data-theme='light'] .music-panel, html[data-theme='light'] .music-button { background: rgba(255, 255, 255, .8); }
+@media (max-width: 640px) { html[data-theme='light'] .footer { background: linear-gradient(transparent, rgba(30, 70, 40, .85) 40%); } }
+@media (max-width: 640px) { html[data-theme='light'] .sun { top: 30%; right: 8%; width: 76px; height: 76px; } }
