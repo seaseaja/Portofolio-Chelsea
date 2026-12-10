@@ -13,7 +13,7 @@ Personal portfolio of Chelsea Arlyn, Informatics student at Bunda Mulia Universi
 - **Skills & certifications:** split-flap departure boards; each certificate links to its credential
 - **Projects:** real screenshots of each site, filterable
 - **Contact:** a station platform with an arriving train, plus a link to the ATS CV (`cv/cv.html`, built to `public/cv-chelsea-arlyn.pdf` with `python cv/build.py`)
-- **Music:** "About You" by The 1975 through YouTube's official embed, starting at the "I miss you on a train" line
+- **Music:** "About You" by The 1975 through SoundCloud's official widget; where the full track is available it starts at the "I miss you on a train" line
 
 ## Tech
 
