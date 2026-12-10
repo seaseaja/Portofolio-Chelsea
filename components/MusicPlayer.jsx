@@ -7,7 +7,6 @@ export default function MusicPlayer() {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
-  const [ready, setReady] = useState(false);
   const unlockedAt = useRef(0);
 
   useEffect(() => {
@@ -28,7 +27,6 @@ export default function MusicPlayer() {
     });
   }, [open]);
 
-  const [shown, setShown] = useState(true);
   const toggle = () => {
     const player = audio.current;
     if (!player) return;
@@ -43,24 +41,16 @@ export default function MusicPlayer() {
   };
 
   const label = muted ? 'Tap anywhere for sound' : playing ? 'Now playing' : open ? 'Press play' : 'Play my song';
-  return <aside className={`music ${open && shown ? 'is-open' : ''} ${playing ? 'is-playing' : ''}`} aria-label="Music">
-    <div className={`music-panel ${open && shown ? '' : 'is-tucked'}`} aria-hidden={!(open && shown)}>
-      <div className="music-embed">
-        <audio
-          ref={audio}
-          src="/about-you.mp3"
-          controls
-          preload="auto"
-          onCanPlay={() => setReady(true)}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onEnded={() => { audio.current.currentTime = song.start; audio.current.play().catch(() => {}); }}
-        />
-        {!ready && <p className="music-loading">Tuning in…</p>}
-      </div>
-      <button className="music-close" onClick={() => { audio.current?.pause(); setShown(false); }} aria-label="Close player and pause">✕</button>
-    </div>
-    <button className="music-button" onClick={() => { if (!shown) { setShown(true); audio.current?.play().catch(() => {}); return; } toggle(); }} aria-expanded={open && shown} data-hot>
+  return <aside className={`music ${playing ? 'is-playing' : ''}`} aria-label="Music">
+    <audio
+      ref={audio}
+      src="/about-you.mp3"
+      preload="auto"
+      onPlay={() => setPlaying(true)}
+      onPause={() => setPlaying(false)}
+      onEnded={() => { audio.current.currentTime = song.start; audio.current.play().catch(() => {}); }}
+    />
+    <button className="music-button" onClick={toggle} aria-label={label} data-hot>
       <span className="eq" aria-hidden="true"><i /><i /><i /><i /></span>
       <span className="music-text"><small>{label}</small><b>{song.title} · {song.artist}</b></span>
     </button>
