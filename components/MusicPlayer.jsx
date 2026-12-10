@@ -85,9 +85,9 @@ export default function MusicPlayer() {
   return <aside className={`music ${open && shown ? 'is-open' : ''} ${playing ? 'is-playing' : ''}`} aria-label="Music">
     <div className={`music-panel ${open && shown ? '' : 'is-tucked'}`} aria-hidden={!(open && shown)}>
       <div className="music-embed"><div ref={host} />{!ready && <p className="music-loading">Tuning in…</p>}</div>
-      <button className="music-close" onClick={() => setShown(false)} aria-label="Hide player">✕</button>
+      <button className="music-close" onClick={() => { player.current?.pauseVideo?.(); setShown(false); }} aria-label="Close player and pause">✕</button>
     </div>
-    <button className="music-button" onClick={() => { if (!shown) { setShown(true); return; } toggle(); }} aria-expanded={open && shown} data-hot>
+    <button className="music-button" onClick={() => { if (!shown) { setShown(true); player.current?.playVideo?.(); return; } toggle(); }} aria-expanded={open && shown} data-hot>
       <span className="eq" aria-hidden="true"><i /><i /><i /><i /></span>
       <span className="music-text"><small>{label}</small><b>{song.title} · {song.artist}</b></span>
     </button>

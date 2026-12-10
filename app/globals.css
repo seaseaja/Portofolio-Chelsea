@@ -620,7 +620,7 @@ html[data-theme='light'] .card-rain::before { inset: -30% -10% 0; background:
 html[data-theme='light'] .music-panel, html[data-theme='light'] .music-button { background: rgba(255, 255, 255, .8); }
 @media (max-width: 640px) { html[data-theme='light'] .footer { background: linear-gradient(transparent, rgba(30, 70, 40, .85) 40%); } }
 @media (max-width: 640px) { html[data-theme='light'] .sun { top: 30%; right: 8%; width: 76px; height: 76px; } }
-/* the player stays mounted (so the song keeps playing) when it is tucked away */
+/* the player stays mounted (paused) when it is closed, so reopening resumes the same spot */
 .music-panel.is-tucked { position: absolute; left: 0; bottom: 100%; width: 1px; height: 1px; padding: 0; overflow: hidden; opacity: 0; pointer-events: none; animation: none; }
 
 /* ========== Performance ========== */
