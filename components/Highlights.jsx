@@ -14,7 +14,7 @@ export default function Highlights() {
     gsap.from('.highlight', { x: -28, opacity: 0, stagger: .14, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: '.highlight-list', start: 'top 86%' } });
     gsap.from('.certificate-thumb', { scale: .82, rotation: 4, opacity: 0, duration: .65, ease: 'back.out(1.5)', scrollTrigger: { trigger: '.certificate-thumb', start: 'top 90%' } });
   }, { scope: root });
-  return <section ref={root} className="highlights">
+  return <section ref={root} id="highlights" className="highlights">
     <p className="label">Experience & recognition</p>
     <div className="highlight-list">{highlights.map((item) => <article className="highlight" key={item.title}>
       <p>{item.label}</p>
