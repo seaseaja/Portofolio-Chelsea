@@ -8,7 +8,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', weigh
 const description = 'Chelsea Arlyn — Informatics student at Universitas Bunda Mulia building responsive, user-friendly web apps with Next.js, React, FastAPI and PHP.';
 
 export const metadata = {
-  metadataBase: new URL('https://portofolio-chelsea-phi.vercel.app'),
+  metadataBase: new URL('https://chelsea-arlyn.vercel.app'),
   title: 'Chelsea Arlyn — Web Developer & UI/UX',
   description,
   openGraph: {

@@ -2,7 +2,7 @@
 
 Personal portfolio of Chelsea Arlyn, Informatics student at Universitas Bunda Mulia: a rainy night train journey through the mountains.
 
-**Live:** https://portofolio-chelsea-phi.vercel.app
+**Live:** https://chelsea-arlyn.vercel.app
 
 ## Highlights
 
