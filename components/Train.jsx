@@ -1,5 +1,6 @@
-// Side view of a commuter train heading right: a sloped cab with a headlight at the front (right),
-// carriages with lit windows, and a rounded tail with a red lamp at the back (left).
+// Side view of a commuter train. It is drawn heading right and mirrored by default, so the
+// cab and headlight lead on the LEFT and the train travels right-to-left; facing="right" keeps
+// the drawing as is (used where the train travels left-to-right).
 const CAR = 260;
 const cars = 6;
 
@@ -25,15 +26,18 @@ function Carriage({ x, cab, tail }) {
 
 export const TRAIN_WIDTH = CAR * cars;
 
-export default function Train({ className = '' }) {
-  return <svg className={`train ${className}`} viewBox={`-10 -20 ${TRAIN_WIDTH + 260} 120`} aria-hidden="true">
+export default function Train({ className = '', facing = 'left' }) {
+  const left = facing === 'left';
+  return <svg className={`train ${className}`} viewBox={left ? `-260 -20 ${TRAIN_WIDTH + 270} 120` : `-10 -20 ${TRAIN_WIDTH + 260} 120`} aria-hidden="true">
     <defs>
       <linearGradient id="beam" x1="0" x2="1">
         <stop offset="0" stopColor="#fff3c9" stopOpacity=".75" /><stop offset="1" stopColor="#fff3c9" stopOpacity="0" />
       </linearGradient>
     </defs>
-    <path d={`M${TRAIN_WIDTH - 2} 70 L${TRAIN_WIDTH + 250} 40 L${TRAIN_WIDTH + 250} 104 Z`} fill="url(#beam)" className="t-beam" />
-    {Array.from({ length: cars }, (_, i) => <Carriage key={i} x={i * CAR} cab={i === cars - 1} tail={i === 0} />)}
-    <circle cx={TRAIN_WIDTH - 6} cy="72" r="5" className="t-lamp" />
+    <g transform={left ? `translate(${TRAIN_WIDTH} 0) scale(-1 1)` : undefined}>
+      <path d={`M${TRAIN_WIDTH - 2} 70 L${TRAIN_WIDTH + 250} 40 L${TRAIN_WIDTH + 250} 104 Z`} fill="url(#beam)" className="t-beam" />
+      {Array.from({ length: cars }, (_, i) => <Carriage key={i} x={i * CAR} cab={i === cars - 1} tail={i === 0} />)}
+      <circle cx={TRAIN_WIDTH - 6} cy="72" r="5" className="t-lamp" />
+    </g>
   </svg>;
 }

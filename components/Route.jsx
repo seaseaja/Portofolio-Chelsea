@@ -49,7 +49,7 @@ export default function Route() {
     <div className="route-viewport">
       <div className="route-rail" aria-hidden="true"><span className="route-progress" /></div>
       <div className="route-rider" aria-hidden="true">
-        <Train className="mini" />
+        <Train className="mini" facing="right" />
         <svg className="wheels" viewBox="0 0 40 20"><circle className="wheelspin" cx="10" cy="10" r="7" /><circle className="wheelspin" cx="30" cy="10" r="7" /></svg>
       </div>
       <ol className="route-strip">

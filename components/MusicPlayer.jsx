@@ -2,64 +2,94 @@
 import { useEffect, useRef, useState } from 'react';
 import { song } from '../lib/content';
 
-// Plays the song through SoundCloud's official widget for The 1975's own upload
-// (no audio file is hosted here). The widget loads only after the visitor presses play.
+// Plays the full song through YouTube's official embed of The 1975's own upload
+// (no audio file is hosted here), starting at the "I miss you on a train" line.
+// It starts by itself once the loader opens. Browsers do not let a page play sound before the
+// visitor interacts with it, so if sound is blocked the song starts muted and the sound comes
+// on with the visitor's first click, tap or key press anywhere on the page.
 export default function MusicPlayer() {
   const host = useRef(null);
-  const widget = useRef(null);
+  const player = useRef(null);
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
   const [ready, setReady] = useState(false);
+  const unlockedAt = useRef(0);
+
+  // open (and start) the player as soon as the loader is done
+  useEffect(() => {
+    const start = () => setOpen(true);
+    if (!document.documentElement.classList.contains('is-loading')) { start(); return undefined; }
+    window.addEventListener('intro:done', start, { once: true });
+    return () => window.removeEventListener('intro:done', start);
+  }, []);
 
   useEffect(() => {
-    if (!open || widget.current) return;
+    if (!open || player.current) return;
+    let unlock = null;
     const create = () => {
-      const iframe = document.createElement('iframe');
-      const params = new URLSearchParams({
-        url: song.soundcloudTrack, auto_play: 'true', visual: 'false', hide_related: 'true',
-        show_comments: 'false', show_reposts: 'false', show_teaser: 'false', color: '#ffc56e',
+      const mount = document.createElement('div');
+      host.current.appendChild(mount);
+      player.current = new window.YT.Player(mount, {
+        videoId: song.youtubeId,
+        width: '100%',
+        height: 152,
+        playerVars: { start: song.start, autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onReady: (e) => {
+            setReady(true);
+            e.target.unMute(); e.target.setVolume(100); e.target.playVideo();
+            // if the browser blocked sound, play muted and turn sound on at the first interaction
+            setTimeout(() => {
+              const p = e.target;
+              if (p.getPlayerState() === window.YT.PlayerState.PLAYING && !p.isMuted()) return;
+              p.mute(); p.playVideo(); setMuted(true);
+              unlock = () => {
+                p.unMute(); p.setVolume(100); p.playVideo(); setMuted(false); unlockedAt.current = Date.now();
+                ['pointerdown', 'keydown', 'touchstart'].forEach((t) => window.removeEventListener(t, unlock, true));
+              };
+              ['pointerdown', 'keydown', 'touchstart'].forEach((t) => window.addEventListener(t, unlock, true));
+            }, 900);
+          },
+          onStateChange: (e) => {
+            setPlaying(e.data === window.YT.PlayerState.PLAYING);
+            // when it ends, go back to the same part
+            if (e.data === window.YT.PlayerState.ENDED) { e.target.seekTo(song.start, true); e.target.playVideo(); }
+          },
+        },
       });
-      iframe.src = `https://w.soundcloud.com/player/?${params}`;
-      iframe.title = `${song.title} by ${song.artist} on SoundCloud`;
-      iframe.allow = 'autoplay';
-      iframe.width = '100%';
-      iframe.height = '166';
-      iframe.style.border = '0';
-      host.current.appendChild(iframe);
-      const w = window.SC.Widget(iframe);
-      widget.current = w;
-      let jumped = false;
-      const { READY, PLAY, PAUSE, FINISH } = window.SC.Widget.Events;
-      w.bind(READY, () => { setReady(true); w.play(); });
-      w.bind(PLAY, () => {
-        setPlaying(true);
-        // jump to the "I miss you on a train" part (only works where the full track is allowed)
-        if (!jumped) { jumped = true; w.seekTo(song.startMs); }
-      });
-      w.bind(PAUSE, () => setPlaying(false));
-      w.bind(FINISH, () => { setPlaying(false); jumped = false; });
     };
-    if (window.SC?.Widget) { create(); return; }
-    const script = document.createElement('script');
-    script.src = 'https://w.soundcloud.com/player/api.js';
-    script.async = true;
-    script.onload = create;
-    document.body.appendChild(script);
+    if (window.YT?.Player) create();
+    else {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { prev?.(); create(); };
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.async = true;
+      document.body.appendChild(script);
+    }
+    return () => { if (unlock) ['pointerdown', 'keydown', 'touchstart'].forEach((t) => window.removeEventListener(t, unlock, true)); };
   }, [open]);
 
+  const [shown, setShown] = useState(true);
   const toggle = () => {
     if (!open) { setOpen(true); return; }
-    widget.current?.toggle();
+    const p = player.current;
+    if (!p?.getPlayerState) return;
+    if (Date.now() - unlockedAt.current < 600) return; // this click only turned the sound on
+    if (p.isMuted()) { p.unMute(); p.setVolume(100); setMuted(false); p.playVideo(); return; }
+    if (p.getPlayerState() === window.YT.PlayerState.PLAYING) p.pauseVideo(); else p.playVideo();
   };
 
-  return <aside className={`music ${open ? 'is-open' : ''} ${playing ? 'is-playing' : ''}`} aria-label="Music">
-    <div className="music-panel" hidden={!open}>
+  const label = muted ? 'Tap anywhere for sound' : playing ? 'Now playing' : open ? 'Press play' : 'Play my song';
+  return <aside className={`music ${open && shown ? 'is-open' : ''} ${playing ? 'is-playing' : ''}`} aria-label="Music">
+    <div className={`music-panel ${open && shown ? '' : 'is-tucked'}`} aria-hidden={!(open && shown)}>
       <div className="music-embed"><div ref={host} />{!ready && <p className="music-loading">Tuning in…</p>}</div>
-      <button className="music-close" onClick={() => setOpen(false)} aria-label="Hide player">✕</button>
+      <button className="music-close" onClick={() => setShown(false)} aria-label="Hide player">✕</button>
     </div>
-    <button className="music-button" onClick={toggle} aria-expanded={open} data-hot>
+    <button className="music-button" onClick={() => { if (!shown) { setShown(true); return; } toggle(); }} aria-expanded={open && shown} data-hot>
       <span className="eq" aria-hidden="true"><i /><i /><i /><i /></span>
-      <span className="music-text"><small>{playing ? 'Now playing' : open ? 'Press play' : 'Play my song'}</small><b>{song.title} · {song.artist}</b></span>
+      <span className="music-text"><small>{label}</small><b>{song.title} · {song.artist}</b></span>
     </button>
   </aside>;
 }

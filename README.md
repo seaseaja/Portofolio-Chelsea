@@ -14,7 +14,7 @@ Personal portfolio of Chelsea Arlyn, Informatics student at Bunda Mulia Universi
 - **Projects:** real screenshots of each site, filterable
 - **Contact:** a station platform with an arriving train, plus a link to the ATS CV (`cv/cv.html`, built to `public/cv-chelsea-arlyn.pdf` with `python cv/build.py`)
 - **Day / night:** a toggle in the nav switches between the rainy night train and a green countryside by day (sun, birds, butterflies, drifting seeds); the choice is remembered
-- **Music:** "About You" by The 1975 through SoundCloud's official widget; where the full track is available it starts at the "I miss you on a train" line
+- **Music:** "About You" by The 1975 through YouTube's official embed, starting by itself at the "I miss you on a train" line (sound comes on with the first click if the browser blocks it)
 
 ## Tech
 

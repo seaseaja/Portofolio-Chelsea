@@ -19,9 +19,9 @@ export default function Contact() {
   const root = useRef(null);
   const theme = useTheme();
   useGSAP(() => {
-    // the train keeps running through the station, cab first (left to right)
+    // the train keeps running through the station, cab first (right to left)
     const arrival = root.current.querySelector('.arrival');
-    gsap.fromTo(arrival, { x: () => -arrival.offsetWidth - 80 }, { x: () => window.innerWidth + 80, duration: () => 10 + arrival.offsetWidth / 220, ease: 'none', repeat: -1, repeatDelay: 1.6, invalidateOnRefresh: true });
+    gsap.fromTo(arrival, { x: () => window.innerWidth + 80 }, { x: () => -arrival.offsetWidth - 80, duration: () => 10 + arrival.offsetWidth / 220, ease: 'none', repeat: -1, repeatDelay: 1.6, invalidateOnRefresh: true });
     if (prefersReducedMotion()) return undefined;
     gsap.from('.contact-title .line > span', { yPercent: 110, stagger: 0.12, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: '.contact-title', start: 'top 82%' } });
     gsap.from('.contact-card', { y: 40, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.contact-list', start: 'top 92%' } });
