@@ -36,9 +36,9 @@ Open http://localhost:3000.
 
 ```
 app/          layout, page, global styles, icon
-components/   one component per section plus NightSky, Fireflies, Topo, Cursor, Loader, MusicPlayer
+components/   one component per section plus Rain, Train, WindowRain, Cursor, Loader, MusicPlayer
 lib/          content, GSAP setup, smooth-scroll helper, terrain generators
-public/       portrait and certificate image
+public/       portrait, cut-out photo and certificate image
 ```
 
 ## Deploy
